@@ -20,12 +20,13 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/4.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-&ikwdqs!ff(@b(cpu9vc%f0kf9f%(bnuvtoqt2y7(4wgs+lv(t'
+import os
+SECRET_KEY = os.environ.get('SECRET_KEY', 'django-insecure-временный-ключ-для-теста')
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = False
 
-ALLOWED_HOSTS = ['127.0.0.1', 'localhost']
+ALLOWED_HOSTS = ['127.0.0.1', 'localhost', 'amberthecreator.pythonanywhere.com', '.pythonanywhere.com']
 
 
 # Application definition
@@ -156,3 +157,25 @@ EMAIL_USE_TLS = True
 EMAIL_HOST_USER = 'chkalov.admin@gmail.com'
 EMAIL_HOST_PASSWORD = 'donx kwlr xxmg fvix'  # ЗАМЕНИТЕ НА 16-ЗНАЧНЫЙ ПАРОЛЬ
 DEFAULT_FROM_EMAIL = 'chkalov.admin@gmail.com'
+
+# ====== НАСТРОЙКИ БЕЗОПАСНОСТИ ======
+
+# Принудительное перенаправление на HTTPS
+SECURE_SSL_REDIRECT = True
+
+# Защищённые cookies (передаются только по HTTPS)
+SESSION_COOKIE_SECURE = True
+CSRF_COOKIE_SECURE = True
+
+# HSTS - заставляем браузер запомнить использовать HTTPS
+SECURE_HSTS_SECONDS = 31536000  # 1 год
+SECURE_HSTS_INCLUDE_SUBDOMAINS = True
+SECURE_HSTS_PRELOAD = True
+
+# Дополнительные заголовки безопасности
+SECURE_BROWSER_XSS_FILTER = True
+SECURE_CONTENT_TYPE_NOSNIFF = True
+X_FRAME_OPTIONS = 'DENY'
+
+# Для работы через прокси (PythonAnywhere)
+SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
