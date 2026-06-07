@@ -1,0 +1,713 @@
+{% extends 'base.html' %}
+
+{% block title %}Карта района{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Строгие стили для карты */
+    .map-container {
+        width: 100%;
+        height: 600px;
+        min-height: 400px;
+        border: 1px solid #dee2e6;
+        border-radius: 8px;
+    }
+
+    @media (min-width: 1200px) {
+        .map-container {
+            height: 700px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .map-container {
+            height: 400px;
+            min-height: 300px;
+        }
+        .col-md-3 {
+            width: 100% !important;
+        }
+    }
+
+    .map-card .card-body {
+        padding: 0;
+    }
+
+    /* Вкладки */
+    .map-tabs {
+        border-bottom: 2px solid #dee2e6;
+        margin-bottom: 20px;
+    }
+
+    .map-tabs .nav-link {
+        font-weight: 600;
+        color: #5a6874;
+        border: none;
+        padding: 12px 24px;
+        background: transparent;
+    }
+
+    .map-tabs .nav-link.active {
+        color: #1e3a5f;
+        border-bottom: 3px solid #1e3a5f;
+        background: transparent;
+    }
+
+    .map-tabs .nav-link:hover {
+        color: #1e3a5f;
+    }
+
+    /* Карточки объектов */
+    .object-card {
+        border-left: 4px solid;
+        cursor: pointer;
+        margin-bottom: 10px;
+        padding: 12px;
+        border-radius: 6px;
+        background: white;
+        transition: none;
+    }
+
+    .object-card:hover {
+        background-color: #f5f7fa;
+    }
+
+    /* Легенда */
+    .legend-item {
+        display: flex;
+        align-items: center;
+        margin-bottom: 10px;
+        padding: 6px;
+    }
+
+    .legend-icon {
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        margin-right: 10px;
+    }
+
+    /* Карточки */
+    .card {
+        border: 1px solid #dee2e6;
+        border-radius: 12px;
+        background: white;
+    }
+
+    .card-header {
+        background: #f5f7fa;
+        border-bottom: 1px solid #dee2e6;
+        padding: 14px 18px;
+    }
+
+    .card-header h5, .card-header h6 {
+        font-weight: 600;
+        color: #1e2a3a;
+        margin: 0;
+    }
+
+    .card-body {
+        padding: 18px;
+    }
+
+    .btn {
+        border: none;
+        padding: 8px 18px;
+        border-radius: 8px;
+        font-weight: 500;
+        text-decoration: none;
+        transition: none;
+        cursor: pointer;
+    }
+
+    .btn-primary {
+        background: #1e3a5f;
+        color: white;
+    }
+
+    .btn-primary:hover {
+        background: #152f4f;
+    }
+
+    .btn-outline-primary {
+        background: transparent;
+        color: #1e3a5f;
+        border: 1px solid #1e3a5f;
+    }
+
+    .btn-outline-primary:hover {
+        background: #eef2f7;
+    }
+
+    .btn-outline-success {
+        background: transparent;
+        color: #2e6b32;
+        border: 1px solid #2e6b32;
+    }
+
+    .btn-outline-success:hover {
+        background: #e6f4ea;
+    }
+
+    .btn-group-vertical {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .btn-group-vertical .btn {
+        width: 100%;
+        text-align: left;
+    }
+
+    .btn-group-vertical .btn.active {
+        background: #1e3a5f;
+        color: white;
+    }
+
+    .form-check {
+        margin-bottom: 10px;
+    }
+
+    .form-check-input {
+        width: 18px;
+        height: 18px;
+        margin-right: 10px;
+        vertical-align: middle;
+    }
+
+    .form-check-label {
+        color: #1e2a3a;
+        font-size: 0.9rem;
+    }
+
+    .small {
+        font-size: 0.85rem;
+    }
+
+    .text-muted {
+        color: #5a6874 !important;
+    }
+
+    .text-danger {
+        color: #a51c1c !important;
+    }
+
+    .mt-3 {
+        margin-top: 16px;
+    }
+
+    .mt-4 {
+        margin-top: 24px;
+    }
+
+    .mb-0 {
+        margin-bottom: 0;
+    }
+
+    .mb-1 {
+        margin-bottom: 4px;
+    }
+
+    .mb-2 {
+        margin-bottom: 8px;
+    }
+
+    .mb-3 {
+        margin-bottom: 16px;
+    }
+
+    .mb-4 {
+        margin-bottom: 24px;
+    }
+
+    .me-2 {
+        margin-right: 8px;
+    }
+
+    .ms-3 {
+        margin-left: 16px;
+    }
+
+    .row {
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    .col-md-3, .col-md-9, .col-md-6 {
+        padding: 0 12px;
+    }
+
+    .col-md-9 {
+        width: 75%;
+    }
+
+    .col-md-3 {
+        width: 25%;
+    }
+
+    .col-md-6 {
+        width: 50%;
+    }
+
+    .col-12 {
+        width: 100%;
+    }
+
+    @media (max-width: 768px) {
+        .col-md-3, .col-md-9, .col-md-6 {
+            width: 100%;
+            margin-bottom: 16px;
+        }
+    }
+
+    .d-grid {
+        display: grid;
+        gap: 10px;
+    }
+
+    .overflow-auto {
+        max-height: 300px;
+        overflow-y: auto;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<h1 class="mb-4" style="font-weight: 600; color: #1e2a3a;"><i class="bi bi-map text-primary me-2"></i> Интерактивные карты района</h1>
+
+<!-- Вкладки для переключения между картами -->
+<ul class="nav nav-tabs map-tabs" id="mapTabs" role="tablist">
+    <li class="nav-item" role="presentation">
+        <button class="nav-link active" id="infra-tab" data-bs-toggle="tab" data-bs-target="#infra-tab-pane">
+            <i class="bi bi-buildings me-2"></i> Инфраструктура района
+        </button>
+    </li>
+    <li class="nav-item" role="presentation">
+        <button class="nav-link" id="dept-tab" data-bs-toggle="tab" data-bs-target="#dept-tab-pane">
+            <i class="bi bi-diagram-3 me-2"></i> Подразделения администрации
+        </button>
+    </li>
+</ul>
+
+<div class="tab-content" id="mapTabsContent">
+    <!-- Карта 1: Инфраструктура района -->
+    <div class="tab-pane fade show active" id="infra-tab-pane" role="tabpanel">
+        <div class="row">
+            <div class="col-md-9 col-12">
+                <div class="card map-card">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="bi bi-buildings me-2"></i> Карта инфраструктуры Чкаловского района</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="map-infra" class="map-container">Загрузка карты...</div>
+                    </div>
+                    <div class="card-footer">
+                        <small class="text-muted">
+                            Центр: {{ infrastructure.center.0|floatformat:4 }}, {{ infrastructure.center.1|floatformat:4 }} |
+                            Масштаб: {{ infrastructure.zoom }}
+                        </small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3 col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h6 class="mb-0"><i class="bi bi-filter me-2"></i> Фильтр объектов</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="schools" checked>
+                            <label class="form-check-label" for="schools">
+                                <i class="bi bi-book text-primary me-1"></i> Школы
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="hospitals" checked>
+                            <label class="form-check-label" for="hospitals">
+                                <i class="bi bi-hospital text-danger me-1"></i> Больницы
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="parks" checked>
+                            <label class="form-check-label" for="parks">
+                                <i class="bi bi-tree text-success me-1"></i> Парки
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="administration" checked>
+                            <label class="form-check-label" for="administration">
+                                <i class="bi bi-building text-warning me-1"></i> Администрация
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="service" checked>
+                            <label class="form-check-label" for="service">
+                                <i class="bi bi-shop text-info me-1"></i> МФЦ
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="sport" checked>
+                            <label class="form-check-label" for="sport">
+                                <i class="bi bi-dribbble text-purple me-1"></i> Спорт
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card mt-3">
+                    <div class="card-header">
+                        <h6 class="mb-0"><i class="bi bi-info-circle me-2"></i> Объекты</h6>
+                    </div>
+                    <div class="card-body overflow-auto">
+                        {% for obj in infrastructure.objects %}
+                        <div class="object-card" data-coords="{{ obj.coords.0 }},{{ obj.coords.1 }}"
+                             data-type="{{ obj.type }}" data-id="{{ obj.id }}"
+                             style="border-left-color: {{ obj.iconColor }};">
+                            <h6 class="mb-1">
+                                <i class="bi
+                                {% if obj.type == 'administration' %}bi-building
+                                {% elif obj.type == 'schools' %}bi-book
+                                {% elif obj.type == 'hospitals' %}bi-hospital
+                                {% elif obj.type == 'parks' %}bi-tree
+                                {% elif obj.type == 'service' %}bi-shop
+                                {% elif obj.type == 'sport' %}bi-dribbble
+                                {% else %}bi-geo-alt{% endif %}
+                                me-2"></i>{{ obj.name }}
+                            </h6>
+                            <p class="mb-1 small text-muted">
+                                <i class="bi bi-geo-alt me-1"></i> {{ obj.address }}
+                            </p>
+                            {% if obj.phone %}
+                            <p class="mb-1 small">
+                                <i class="bi bi-telephone me-1"></i> {{ obj.phone }}
+                            </p>
+                            {% endif %}
+                            <p class="mb-0 small">
+                                <i class="bi bi-clock me-1"></i> {{ obj.hours }}
+                            </p>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Карта 2: Подразделения администрации -->
+    <div class="tab-pane fade" id="dept-tab-pane" role="tabpanel">
+        <div class="row">
+            <div class="col-md-9 col-12">
+                <div class="card map-card">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="bi bi-diagram-3 me-2"></i> Карта подразделений администрации</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="map-dept" class="map-container">Загрузка карты...</div>
+                    </div>
+                    <div class="card-footer">
+                        <small class="text-muted">
+                            Центр: {{ departments.center.0|floatformat:4 }}, {{ departments.center.1|floatformat:4 }} |
+                            Масштаб: {{ departments.zoom }}
+                        </small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3 col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h6 class="mb-0"><i class="bi bi-layers me-2"></i> Слои карты</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="btn-group-vertical w-100">
+                            <button class="btn btn-outline-success btn-sm active" id="layer-main">
+                                <i class="bi bi-geo-alt me-1"></i> Главные объекты
+                            </button>
+                            <button class="btn btn-outline-success btn-sm" id="layer-departments">
+                                <i class="bi bi-house me-1"></i> Все подразделения
+                            </button>
+                            <button class="btn btn-outline-success btn-sm" id="layer-roads">
+                                <i class="bi bi-signpost me-1"></i> Дороги
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card mt-3">
+                    <div class="card-header">
+                        <h6 class="mb-0"><i class="bi bi-building me-2"></i> Подразделения</h6>
+                    </div>
+                    <div class="card-body overflow-auto">
+                        {% for obj in departments.objects %}
+                        <div class="object-card" data-coords="{{ obj.coords.0 }},{{ obj.coords.1 }}"
+                             data-type="{{ obj.type }}" data-id="{{ obj.id }}"
+                             style="border-left-color: {{ obj.iconColor }};">
+                            <h6 class="mb-1">
+                                <i class="bi
+                                {% if obj.type == 'main' %}bi-geo-alt
+                                {% else %}bi-house{% endif %}
+                                me-2"></i>{{ obj.name }}
+                            </h6>
+                            <p class="mb-1 small">
+                                <strong>Отдел:</strong> {{ obj.department }}
+                            </p>
+                            <p class="mb-1 small text-muted">
+                                <i class="bi bi-geo-alt me-1"></i> {{ obj.address }}
+                            </p>
+                            <p class="mb-1 small">
+                                <i class="bi bi-person me-1"></i> {{ obj.head }}
+                            </p>
+                            <p class="mb-0 small">
+                                <i class="bi bi-telephone me-1"></i> {{ obj.phone }}
+                            </p>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Информационная панель -->
+<div class="row mt-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="mb-2" style="font-weight: 600;"><i class="bi bi-info-circle text-primary me-2"></i> О картах</h5>
+                <p class="mb-0" style="color: #4a5a6a;">Используйте Яндекс.Карты для навигации по объектам Чкаловского района. Все данные актуальны на текущую дату.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="mb-2" style="font-weight: 600;"><i class="bi bi-download text-success me-2"></i> Быстрые действия</h5>
+                <div class="d-grid" style="grid-template-columns: 1fr 1fr; gap: 12px;">
+                    <button class="btn btn-outline-primary" id="btn-location">
+                        <i class="bi bi-geo-alt me-2"></i> Моё местоположение
+                    </button>
+                    <button class="btn btn-outline-primary" id="btn-print">
+                        <i class="bi bi-printer me-2"></i> Печать карты
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% block extra_js %}
+<!-- Яндекс.Карты API -->
+<script src="https://api-maps.yandex.ru/2.1/?apikey=055144b6-1db3-4baf-9ec8-b1bc3c4ea613&lang=ru_RU" type="text/javascript"></script>
+
+<script>
+    function waitForYmaps(callback, maxTries = 50, interval = 200) {
+        let tries = 0;
+        const check = setInterval(() => {
+            tries++;
+            if (typeof ymaps !== 'undefined' && ymaps.ready) {
+                clearInterval(check);
+                callback();
+            } else if (tries >= maxTries) {
+                clearInterval(check);
+                console.error('ymaps не загрузился');
+                document.getElementById('map-infra').innerHTML = '<p class="text-danger">Ошибка загрузки Яндекс.Карт</p>';
+                document.getElementById('map-dept').innerHTML = '<p class="text-danger">Ошибка загрузки Яндекс.Карт</p>';
+            }
+        }, interval);
+    }
+
+    let infraMap = null;
+    let deptMap = null;
+    let infraPlacemarks = [];
+    let deptPlacemarks = [];
+
+    waitForYmaps(function() {
+        initInfraMap();
+        initDeptMap();
+        setupEventListeners();
+    });
+
+    function initInfraMap() {
+        try {
+            infraMap = new ymaps.Map('map-infra', {
+                center: {{ infrastructure.center }},
+                zoom: {{ infrastructure.zoom }},
+                controls: ['zoomControl', 'fullscreenControl', 'typeSelector', 'searchControl']
+            });
+
+            {% for obj in infrastructure.objects %}
+            var placemark = new ymaps.Placemark(
+                {{ obj.coords }},
+                {
+                    balloonContent: `<strong>{{ obj.name }}</strong><br>{{ obj.address }}<br>{% if obj.phone %}{{ obj.phone }}<br>{% endif %}{{ obj.hours }}`,
+                    hintContent: '{{ obj.name }}'
+                },
+                {
+                    preset: 'islands#icon',
+                    iconColor: '{{ obj.iconColor }}'
+                }
+            );
+            infraPlacemarks.push({
+                placemark: placemark,
+                type: '{{ obj.type }}',
+                id: {{ obj.id }}
+            });
+            infraMap.geoObjects.add(placemark);
+            {% endfor %}
+        } catch (error) {
+            console.error('Ошибка initInfraMap:', error);
+            document.getElementById('map-infra').innerHTML = '<p class="text-danger">Ошибка загрузки карты инфраструктуры</p>';
+        }
+    }
+
+    function initDeptMap() {
+        try {
+            deptMap = new ymaps.Map('map-dept', {
+                center: {{ departments.center }},
+                zoom: {{ departments.zoom }},
+                controls: ['zoomControl', 'fullscreenControl', 'typeSelector']
+            });
+
+            {% for obj in departments.objects %}
+            var placemark = new ymaps.Placemark(
+                {{ obj.coords }},
+                {
+                    balloonContent: `<strong>{{ obj.name }}</strong><br>{{ obj.department }}<br>Руководитель: {{ obj.head }}<br>{{ obj.address }}<br>{{ obj.phone }}`,
+                    hintContent: '{{ obj.department }}'
+                },
+                {
+                    preset: 'islands#icon',
+                    iconColor: '{{ obj.iconColor }}'
+                }
+            );
+            deptPlacemarks.push({
+                placemark: placemark,
+                type: '{{ obj.type }}',
+                id: {{ obj.id }}
+            });
+            deptMap.geoObjects.add(placemark);
+            {% endfor %}
+        } catch (error) {
+            console.error('Ошибка initDeptMap:', error);
+            document.getElementById('map-dept').innerHTML = '<p class="text-danger">Ошибка загрузки карты подразделений</p>';
+        }
+    }
+
+    function filterInfraMarkers() {
+        infraPlacemarks.forEach(function(item) {
+            var checkbox = document.getElementById(item.type);
+            if (checkbox && checkbox.checked) {
+                infraMap.geoObjects.add(item.placemark);
+            } else {
+                infraMap.geoObjects.remove(item.placemark);
+            }
+        });
+    }
+
+    function setupEventListeners() {
+        document.querySelectorAll('#infra-tab-pane .form-check-input').forEach(checkbox => {
+            checkbox.addEventListener('change', filterInfraMarkers);
+        });
+
+        document.querySelectorAll('#infra-tab-pane .object-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const coords = this.dataset.coords.split(',').map(Number);
+                const type = this.dataset.type;
+                const id = parseInt(this.dataset.id);
+                infraMap.setCenter(coords, 16);
+                infraPlacemarks.forEach(item => {
+                    if (item.id === id && item.type === type) {
+                        item.placemark.balloon.open();
+                    }
+                });
+            });
+        });
+
+        document.querySelectorAll('#dept-tab-pane .object-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const coords = this.dataset.coords.split(',').map(Number);
+                const type = this.dataset.type;
+                const id = parseInt(this.dataset.id);
+                deptMap.setCenter(coords, 17);
+                deptPlacemarks.forEach(item => {
+                    if (item.id === id && item.type === type) {
+                        item.placemark.balloon.open();
+                    }
+                });
+            });
+        });
+
+        document.getElementById('btn-location').addEventListener('click', function() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(function(position) {
+                    const activeTab = document.querySelector('#mapTabs .nav-link.active').id;
+                    const map = activeTab === 'infra-tab' ? infraMap : deptMap;
+                    const userCoords = [position.coords.latitude, position.coords.longitude];
+                    map.setCenter(userCoords, 16);
+                    new ymaps.Placemark(userCoords, {
+                        balloonContent: 'Ваше местоположение'
+                    }, {
+                        preset: 'islands#blueCircleDotIcon'
+                    }).then(function(placemark) {
+                        map.geoObjects.add(placemark);
+                        placemark.balloon.open();
+                    });
+                }, function(error) {
+                    alert('Не удалось определить местоположение: ' + error.message);
+                });
+            } else {
+                alert('Геолокация не поддерживается вашим браузером');
+            }
+        });
+
+        document.getElementById('btn-print').addEventListener('click', function() {
+            window.print();
+        });
+
+        document.getElementById('layer-main').addEventListener('click', function() {
+            deptPlacemarks.forEach(item => {
+                if (item.type === 'main') {
+                    deptMap.geoObjects.add(item.placemark);
+                } else {
+                    deptMap.geoObjects.remove(item.placemark);
+                }
+            });
+            setActiveLayer('main');
+        });
+
+        document.getElementById('layer-departments').addEventListener('click', function() {
+            deptPlacemarks.forEach(item => {
+                deptMap.geoObjects.add(item.placemark);
+            });
+            setActiveLayer('departments');
+        });
+
+        document.getElementById('layer-roads').addEventListener('click', function() {
+            setActiveLayer('roads');
+            alert('Слой дорог в разработке. Для реальной реализации подключите геоданные дорожной сети.');
+        });
+
+        document.getElementById('mapTabs').addEventListener('shown.bs.tab', function() {
+            setTimeout(function() {
+                if (infraMap) infraMap.container.fitToViewport();
+                if (deptMap) deptMap.container.fitToViewport();
+            }, 100);
+        });
+    }
+
+    function setActiveLayer(layerName) {
+        document.querySelectorAll('#dept-tab-pane .btn-group-vertical .btn').forEach(btn => {
+            btn.classList.remove('active');
+        });
+        document.getElementById('layer-' + layerName).classList.add('active');
+    }
+
+    if (infraPlacemarks.length > 0) {
+        filterInfraMarkers();
+    }
+</script>
+{% endblock %}
+{% endblock %}

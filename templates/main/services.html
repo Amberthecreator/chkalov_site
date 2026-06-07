@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+
+{% block title %}Услуги администрации{% endblock %}
+
+{% block content %}
+<h1 class="mb-4" style="font-weight: 600; color: #1e2a3a;"><i class="bi bi-list-check text-primary me-2"></i> Услуги администрации</h1>
+
+<div class="row">
+    <div class="col-md-6 mb-4">
+        <div class="card h-100" style="border: 1px solid #dee2e6; border-radius: 12px;">
+            <div class="card-body" style="padding: 24px;">
+                <h4 style="font-weight: 600; color: #1e2a3a; margin-bottom: 16px;"><i class="bi bi-file-text text-primary me-2"></i> Справки и документы</h4>
+                <ul style="margin-bottom: 20px; padding-left: 20px; color: #4a5a6a;">
+                    <li style="margin-bottom: 8px;">Справка о составе семьи</li>
+                    <li style="margin-bottom: 8px;">Выписка из домовой книги</li>
+                    <li style="margin-bottom: 8px;">Справка о месте жительства</li>
+                    <li style="margin-bottom: 8px;">Архивные справки</li>
+                </ul>
+                <a href="{% url 'create_service_request' %}?type=certificates" class="btn btn-primary" style="background: #1e3a5f; color: white; padding: 10px 20px; border-radius: 8px; text-decoration: none; display: inline-block;">
+                    <i class="bi bi-file-check me-1"></i> Получить услугу
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 mb-4">
+        <div class="card h-100" style="border: 1px solid #dee2e6; border-radius: 12px;">
+            <div class="card-body" style="padding: 24px;">
+                <h4 style="font-weight: 600; color: #1e2a3a; margin-bottom: 16px;"><i class="bi bi-house text-success me-2"></i> Жилищные вопросы</h4>
+                <ul style="margin-bottom: 20px; padding-left: 20px; color: #4a5a6a;">
+                    <li style="margin-bottom: 8px;">Постановка на очередь</li>
+                    <li style="margin-bottom: 8px;">Субсидии на ЖКУ</li>
+                    <li style="margin-bottom: 8px;">Капитальный ремонт</li>
+                    <li style="margin-bottom: 8px;">Благоустройство дворов</li>
+                </ul>
+                <a href="{% url 'create_service_request' %}?type=housing" class="btn btn-success" style="background: #2e6b32; color: white; padding: 10px 20px; border-radius: 8px; text-decoration: none; display: inline-block;">
+                    <i class="bi bi-house-check me-1"></i> Получить услугу
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 mb-4">
+        <div class="card h-100" style="border: 1px solid #dee2e6; border-radius: 12px;">
+            <div class="card-body" style="padding: 24px;">
+                <h4 style="font-weight: 600; color: #1e2a3a; margin-bottom: 16px;"><i class="bi bi-tree text-warning me-2"></i> Земельные вопросы</h4>
+                <ul style="margin-bottom: 20px; padding-left: 20px; color: #4a5a6a;">
+                    <li style="margin-bottom: 8px;">Выдел земельного участка</li>
+                    <li style="margin-bottom: 8px;">Разрешение на строительство</li>
+                    <li style="margin-bottom: 8px;">Межевание земель</li>
+                    <li style="margin-bottom: 8px;">Кадастровый учет</li>
+                </ul>
+                <a href="{% url 'create_service_request' %}?type=land" class="btn btn-warning" style="background: #e6a017; color: #1e2a3a; padding: 10px 20px; border-radius: 8px; text-decoration: none; display: inline-block;">
+                    <i class="bi bi-tree me-1"></i> Получить услугу
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 mb-4">
+        <div class="card h-100" style="border: 1px solid #dee2e6; border-radius: 12px;">
+            <div class="card-body" style="padding: 24px;">
+                <h4 style="font-weight: 600; color: #1e2a3a; margin-bottom: 16px;"><i class="bi bi-cash-coin text-danger me-2"></i> Социальная поддержка</h4>
+                <ul style="margin-bottom: 20px; padding-left: 20px; color: #4a5a6a;">
+                    <li style="margin-bottom: 8px;">Пособия и выплаты</li>
+                    <li style="margin-bottom: 8px;">Льготы ветеранам</li>
+                    <li style="margin-bottom: 8px;">Поддержка многодетных</li>
+                    <li style="margin-bottom: 8px;">Социальный контракт</li>
+                </ul>
+                <a href="{% url 'create_service_request' %}?type=social" class="btn btn-danger" style="background: #a51c1c; color: white; padding: 10px 20px; border-radius: 8px; text-decoration: none; display: inline-block;">
+                    <i class="bi bi-heart me-1"></i> Получить услугу
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .card {
+        transition: none;
+    }
+
+    .card:hover {
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .btn {
+        transition: none;
+        cursor: pointer;
+        font-weight: 500;
+    }
+
+    .btn:hover {
+        opacity: 0.9;
+    }
+
+    ul li {
+        line-height: 1.5;
+    }
+</style>
+{% endblock %}

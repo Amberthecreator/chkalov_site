@@ -1,0 +1,158 @@
+{% extends 'base.html' %}
+
+{% block title %}Главная страница{% endblock %}
+
+{% block content %}
+<div class="row">
+    <!-- Приветствие -->
+    <div class="col-12 mb-4">
+        <div class="p-5 bg-primary text-white rounded-3" style="background: #1e3a5f; color: white; padding: 48px; border-radius: 16px;">
+            <h1 class="display-4" style="font-size: 2.5rem; font-weight: 600; margin-bottom: 16px;">Добро пожаловать!</h1>
+            <p class="lead" style="font-size: 1.2rem; margin-bottom: 24px; opacity: 0.9;">Официальный сайт Администрации Чкаловского района города Екатеринбурга</p>
+            <a class="btn btn-light btn-lg" href="/appeals/create/" role="button" style="background: white; color: #1e3a5f; padding: 12px 28px; border-radius: 8px; text-decoration: none; font-weight: 500;">
+                <i class="bi bi-pencil-square me-2"></i> Подать обращение
+            </a>
+        </div>
+    </div>
+
+    <!-- Быстрые кнопки -->
+    <div class="col-md-3 mb-4">
+        <div class="card h-100 text-center" style="border: 1px solid #dee2e6; border-radius: 12px;">
+            <div class="card-body" style="padding: 24px;">
+                <i class="bi bi-newspaper display-4 text-primary" style="font-size: 2.5rem; color: #1e3a5f;"></i>
+                <h5 class="card-title mt-3" style="font-weight: 600; margin-bottom: 12px;">Новости</h5>
+                <p class="card-text" style="color: #5a6874; margin-bottom: 20px;">Актуальные события района</p>
+                <a href="/news/" class="btn btn-outline-primary" style="background: transparent; color: #1e3a5f; border: 1px solid #1e3a5f; padding: 8px 20px; border-radius: 8px; text-decoration: none;">Перейти</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-4">
+        <div class="card h-100 text-center" style="border: 1px solid #dee2e6; border-radius: 12px;">
+            <div class="card-body" style="padding: 24px;">
+                <i class="bi bi-list-task display-4 text-success" style="font-size: 2.5rem; color: #2e6b32;"></i>
+                <h5 class="card-title mt-3" style="font-weight: 600; margin-bottom: 12px;">Услуги</h5>
+                <p class="card-text" style="color: #5a6874; margin-bottom: 20px;">Электронные услуги администрации</p>
+                <a href="/services/" class="btn btn-outline-success" style="background: transparent; color: #2e6b32; border: 1px solid #2e6b32; padding: 8px 20px; border-radius: 8px; text-decoration: none;">Перейти</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-4">
+        <div class="card h-100 text-center" style="border: 1px solid #dee2e6; border-radius: 12px;">
+            <div class="card-body" style="padding: 24px;">
+                <i class="bi bi-map display-4 text-warning" style="font-size: 2.5rem; color: #e6a017;"></i>
+                <h5 class="card-title mt-3" style="font-weight: 600; margin-bottom: 12px;">Карта</h5>
+                <p class="card-text" style="color: #5a6874; margin-bottom: 20px;">Интерактивная карта района</p>
+                <a href="/map/" class="btn btn-outline-warning" style="background: transparent; color: #e6a017; border: 1px solid #e6a017; padding: 8px 20px; border-radius: 8px; text-decoration: none;">Перейти</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-4">
+        <div class="card h-100 text-center" style="border: 1px solid #dee2e6; border-radius: 12px;">
+            <div class="card-body" style="padding: 24px;">
+                <i class="bi bi-telephone display-4 text-danger" style="font-size: 2.5rem; color: #a51c1c;"></i>
+                <h5 class="card-title mt-3" style="font-weight: 600; margin-bottom: 12px;">Контакты</h5>
+                <p class="card-text" style="color: #5a6874; margin-bottom: 20px;">Связь с администрацией</p>
+                <a href="/contact/" class="btn btn-outline-danger" style="background: transparent; color: #a51c1c; border: 1px solid #a51c1c; padding: 8px 20px; border-radius: 8px; text-decoration: none;">Перейти</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Последние новости -->
+    <div class="col-12">
+        <h2 class="mb-4" style="font-weight: 600; color: #1e2a3a;"><i class="bi bi-megaphone me-2"></i> Последние новости</h2>
+        <div class="row">
+            {% if news %}
+                {% for news_item in news %}
+                <div class="col-md-4 mb-3">
+                    <div class="card news-card h-100" style="border: 1px solid #dee2e6; border-radius: 12px;">
+                        {% if news_item.image %}
+                        <img src="{{ news_item.image.url }}" class="card-img-top" alt="{{ news_item.title }}" style="height: 200px; object-fit: cover; border-radius: 12px 12px 0 0;">
+                        {% endif %}
+                        <div class="card-body" style="padding: 20px;">
+                            <h5 class="card-title" style="font-weight: 600; margin-bottom: 12px;">{{ news_item.title }}</h5>
+                            <p class="card-text" style="color: #4a5a6a; margin-bottom: 16px;">{{ news_item.content|truncatechars:100 }}</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <small class="text-muted" style="color: #8a9aaa;">
+                                    <i class="bi bi-calendar me-1"></i> {{ news_item.pub_date|date:"d.m.Y" }}
+                                </small>
+                                <a href="/news/{{ news_item.id }}/" class="btn btn-sm btn-primary" style="background: #1e3a5f; color: white; padding: 6px 16px; border-radius: 6px; text-decoration: none;">
+                                    <i class="bi bi-arrow-right me-1"></i> Читать
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+            <div class="col-12">
+                <div class="alert alert-info" style="background: #eef2fa; border-left: 4px solid #1e3a5f; padding: 16px; border-radius: 8px;">
+                    <i class="bi bi-info-circle me-2"></i> Новостей пока нет
+                </div>
+            </div>
+            {% endif %}
+        </div>
+        {% if news %}
+        <div class="text-center mt-4">
+            <a href="/news/" class="btn btn-primary btn-lg" style="background: #1e3a5f; color: white; padding: 12px 28px; border-radius: 8px; text-decoration: none; font-weight: 500;">
+                <i class="bi bi-arrow-right-circle me-2"></i> Все новости
+            </a>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- ====== ПОДПИСКА НА НОВОСТИ (EMAIL) ====== -->
+    <div class="col-12 mt-5">
+        <div class="card" style="border: 1px solid #dee2e6; border-radius: 12px; background: #f5f7fa;">
+            <div class="card-body text-center" style="padding: 32px;">
+                <h4 style="font-weight: 600; margin-bottom: 8px;">
+                    <i class="bi bi-envelope-paper me-2" style="color: #1e3a5f;"></i> Подпишитесь на новости
+                </h4>
+                <p style="color: #5a6874; margin-bottom: 20px;">
+                    Получайте уведомления о новых публикациях на email
+                </p>
+                <form method="post" action="{% url 'subscribe' %}" class="row g-2 justify-content-center">
+                    {% csrf_token %}
+                    <div class="col-md-4">
+                        <input type="email" name="email" class="form-control form-control-lg"
+                               placeholder="Ваш email" required>
+                    </div>
+                    <div class="col-md-2">
+                        <button type="submit" class="btn btn-primary btn-lg w-100" style="background: #1e3a5f; border: none;">
+                            <i class="bi bi-bell me-1"></i> Подписаться
+                        </button>
+                    </div>
+                </form>
+                <p class="text-muted small mt-3">
+                    <i class="bi bi-lock me-1"></i> Мы не передаём ваши данные третьим лицам
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .card {
+        transition: none;
+    }
+
+    .card:hover {
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .btn {
+        transition: none;
+        cursor: pointer;
+    }
+
+    .btn:hover {
+        opacity: 0.9;
+    }
+
+    .bg-primary {
+        background: #1e3a5f !important;
+    }
+</style>
+{% endblock %}

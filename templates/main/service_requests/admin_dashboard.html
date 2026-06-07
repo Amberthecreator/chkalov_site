@@ -1,0 +1,283 @@
+{% extends 'main/service_requests/base.html' %}
+
+{% block service_request_title %}Панель управления - Администратор{% endblock %}
+
+{% block service_request_heading %}
+<i class="bi bi-speedometer2 text-primary me-2"></i> Панель управления заявками
+{% endblock %}
+
+{% block service_request_subtitle %}
+Административная панель для управления всеми заявками пользователей
+{% endblock %}
+
+{% block breadcrumb %}
+<li class="breadcrumb-item active" style="color: #5a6874;">Панель управления</li>
+{% endblock %}
+
+{% block service_request_content %}
+<div class="row">
+    <!-- Статистика -->
+    <div class="col-12">
+        <div class="row mb-4">
+            <div class="col-md-3">
+                <div class="card border-0 shadow-sm" style="background: #1e3a5f; color: white; border-radius: 12px;">
+                    <div class="card-body py-4" style="padding: 20px;">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="mb-1" style="opacity: 0.9;">Всего заявок</h6>
+                                <h2 style="margin-bottom: 0; font-weight: 600;">{{ total_requests }}</h2>
+                            </div>
+                            <i class="bi bi-clipboard-data fs-1 opacity-50"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card border-0 shadow-sm" style="background: #e6a017; color: #1e2a3a; border-radius: 12px;">
+                    <div class="card-body py-4" style="padding: 20px;">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="mb-1" style="opacity: 0.9;">В обработке</h6>
+                                <h2 style="margin-bottom: 0; font-weight: 600;">{{ pending_requests }}</h2>
+                            </div>
+                            <i class="bi bi-hourglass-split fs-1 opacity-50"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card border-0 shadow-sm" style="background: #1e3a5f; color: white; border-radius: 12px;">
+                    <div class="card-body py-4" style="padding: 20px;">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="mb-1" style="opacity: 0.9;">В работе</h6>
+                                <h2 style="margin-bottom: 0; font-weight: 600;">{{ in_progress_requests }}</h2>
+                            </div>
+                            <i class="bi bi-gear fs-1 opacity-50"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card border-0 shadow-sm" style="background: #2e6b32; color: white; border-radius: 12px;">
+                    <div class="card-body py-4" style="padding: 20px;">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="mb-1" style="opacity: 0.9;">Выполнено</h6>
+                                <h2 style="margin-bottom: 0; font-weight: 600;">{{ completed_requests }}</h2>
+                            </div>
+                            <i class="bi bi-check-circle fs-1 opacity-50"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Основной контент -->
+    <div class="col-lg-8">
+        <!-- Заявки, требующие внимания -->
+        {% if attention_requests %}
+        <div class="card border-0 shadow-sm mb-4" style="border-radius: 12px;">
+            <div class="card-header" style="background: #a51c1c; color: white; border-radius: 12px 12px 0 0; padding: 12px 20px;">
+                <h6 class="mb-0" style="font-weight: 600;">
+                    <i class="bi bi-exclamation-triangle me-2"></i> Требуют внимания
+                    <span style="background: white; color: #a51c1c; padding: 2px 8px; border-radius: 10px; margin-left: 8px;">{{ attention_requests|length }}</span>
+                </h6>
+            </div>
+            <div class="card-body" style="padding: 16px;">
+                <p style="color: #5a6874; font-size: 0.8rem; margin-bottom: 12px;">Заявки, ожидающие более 3 дней в статусе "В обработке":</p>
+                <div class="table-responsive">
+                    <table class="table" style="border-collapse: collapse; width: 100%;">
+                        <thead>
+                            <tr style="border-bottom: 2px solid #dee2e6;">
+                                <th style="padding: 10px 8px; text-align: left; font-weight: 600;">ID</th>
+                                <th style="padding: 10px 8px; text-align: left; font-weight: 600;">Заявитель</th>
+                                <th style="padding: 10px 8px; text-align: left; font-weight: 600;">Категория</th>
+                                <th style="padding: 10px 8px; text-align: left; font-weight: 600;">Дата создания</th>
+                                <th style="padding: 10px 8px; text-align: left; font-weight: 600;">Действия</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for request in attention_requests %}
+                            <tr style="border-bottom: 1px solid #dee2e6;">
+                                <td style="padding: 10px 8px;">#{{ request.id }}</td>
+                                <td style="padding: 10px 8px;">{{ request.full_name|default:"Не указано" }}</td>
+                                <td style="padding: 10px 8px;">
+                                    <span style="background: #1e3a5f; color: white; padding: 4px 10px; border-radius: 6px; font-size: 0.7rem;">
+                                        {{ request.get_service_category_display }}
+                                    </span>
+                                </td>
+                                <td style="padding: 10px 8px;">{{ request.created_at|date:"d.m.Y H:i" }}</td>
+                                <td style="padding: 10px 8px;">
+                                    <a href="{% url 'service_request_detail' request.pk %}" class="btn btn-sm" style="background: #1e3a5f; color: white; padding: 4px 12px; border-radius: 6px; text-decoration: none;">
+                                        <i class="bi bi-eye me-1"></i> Просмотр
+                                    </a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Последние заявки -->
+        <div class="card border-0 shadow-sm mb-4" style="border-radius: 12px;">
+            <div class="card-header" style="background: #f5f7fa; padding: 12px 20px; border-bottom: 1px solid #dee2e6;">
+                <h6 class="mb-0" style="font-weight: 600;"><i class="bi bi-clock-history text-primary me-2"></i> Последние заявки</h6>
+            </div>
+            <div class="card-body" style="padding: 16px;">
+                <div class="table-responsive">
+                    <table class="table" style="border-collapse: collapse; width: 100%;">
+                        <thead>
+                            <tr style="border-bottom: 2px solid #dee2e6;">
+                                <th style="padding: 10px 8px; text-align: left; font-weight: 600;">ID</th>
+                                <th style="padding: 10px 8px; text-align: left; font-weight: 600;">Заявитель</th>
+                                <th style="padding: 10px 8px; text-align: left; font-weight: 600;">Категория</th>
+                                <th style="padding: 10px 8px; text-align: left; font-weight: 600;">Статус</th>
+                                <th style="padding: 10px 8px; text-align: left; font-weight: 600;">Дата</th>
+                                <th style="padding: 10px 8px; text-align: left; font-weight: 600;">Действия</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for request in recent_requests %}
+                            <tr style="border-bottom: 1px solid #dee2e6;">
+                                <td style="padding: 10px 8px;">#{{ request.id }}</td>
+                                <td style="padding: 10px 8px;">
+                                    <div style="font-weight: 500;"><i class="bi bi-person me-1"></i> {{ request.full_name|default:"Не указано" }}</div>
+                                    <small style="color: #8a9aaa;"><i class="bi bi-person-circle me-1"></i> {{ request.user.username }}</small>
+                                </td>
+                                <td style="padding: 10px 8px;">
+                                    <span style="background: #1e3a5f; color: white; padding: 4px 10px; border-radius: 6px; font-size: 0.7rem;">
+                                        {{ request.get_service_category_display }}
+                                    </span>
+                                </td>
+                                <td style="padding: 10px 8px;">
+                                    {% if request.status == 'pending' %}
+                                    <span class="badge bg-warning" style="background: #e6a017; color: #1e2a3a; padding: 4px 10px; border-radius: 6px; font-size: 0.7rem;">
+                                        <i class="bi bi-hourglass-split me-1"></i> В обработке
+                                    </span>
+                                    {% elif request.status == 'in_progress' %}
+                                    <span class="badge bg-primary" style="background: #1e3a5f; color: white; padding: 4px 10px; border-radius: 6px; font-size: 0.7rem;">
+                                        <i class="bi bi-gear me-1"></i> В работе
+                                    </span>
+                                    {% elif request.status == 'completed' %}
+                                    <span class="badge bg-success" style="background: #2e6b32; color: white; padding: 4px 10px; border-radius: 6px; font-size: 0.7rem;">
+                                        <i class="bi bi-check-circle me-1"></i> Выполнено
+                                    </span>
+                                    {% endif %}
+                                </td>
+                                <td style="padding: 10px 8px;"><i class="bi bi-calendar3 me-1"></i> {{ request.created_at|date:"d.m.Y H:i" }}</td>
+                                <td style="padding: 10px 8px;">
+                                    <div style="display: flex; gap: 6px;">
+                                        <a href="{% url 'service_request_detail' request.pk %}" class="btn btn-sm" style="background: #1e3a5f; color: white; padding: 4px 12px; border-radius: 6px; text-decoration: none;">
+                                            <i class="bi bi-eye me-1"></i> Просмотр
+                                        </a>
+                                        <a href="{% url 'service_request_update' request.pk %}" class="btn btn-sm" style="background: transparent; color: #1e3a5f; border: 1px solid #1e3a5f; padding: 4px 12px; border-radius: 6px; text-decoration: none;">
+                                            <i class="bi bi-pencil me-1"></i> Ред.
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Боковая панель -->
+    <div class="col-lg-4">
+        <!-- Статистика по категориям -->
+        <div class="card border-0 shadow-sm mb-4" style="border-radius: 12px;">
+            <div class="card-header" style="background: #f5f7fa; padding: 12px 20px; border-bottom: 1px solid #dee2e6;">
+                <h6 class="mb-0" style="font-weight: 600;"><i class="bi bi-pie-chart text-primary me-2"></i> Статистика по категориям</h6>
+            </div>
+            <div class="card-body" style="padding: 20px;">
+                {% for stat in category_stats %}
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                        <span style="font-weight: 500;"><i class="bi bi-tag me-1"></i> {{ stat.category_display }}</span>
+                        <span style="background: #1e3a5f; color: white; padding: 2px 8px; border-radius: 10px; font-size: 0.75rem;">{{ stat.count }}</span>
+                    </div>
+                    <div class="progress" style="background: #dee2e6; height: 6px; border-radius: 3px;">
+                        <div class="progress-bar" style="background: #1e3a5f; height: 6px; border-radius: 3px; width: {% widthratio stat.count total_requests 100 %}%;"></div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Быстрые действия -->
+        <div class="card border-0 shadow-sm mb-4" style="border-radius: 12px;">
+            <div class="card-header" style="background: #f5f7fa; padding: 12px 20px; border-bottom: 1px solid #dee2e6;">
+                <h6 class="mb-0" style="font-weight: 600;"><i class="bi bi-lightning-charge text-primary me-2"></i> Быстрые действия</h6>
+            </div>
+            <div class="card-body" style="padding: 20px;">
+                <div style="display: flex; flex-direction: column; gap: 10px;">
+                    <a href="{% url 'service_request_list' %}" class="btn" style="background: #1e3a5f; color: white; padding: 10px; border-radius: 8px; text-decoration: none; text-align: center;">
+                        <i class="bi bi-list me-1"></i> Все заявки
+                    </a>
+                    <a href="{% url 'admin:main_servicerequest_changelist' %}" class="btn" style="background: transparent; color: #a51c1c; border: 1px solid #a51c1c; padding: 10px; border-radius: 8px; text-decoration: none; text-align: center;">
+                        <i class="bi bi-gear me-1"></i> Админ-панель Django
+                    </a>
+                    <a href="{% url 'services' %}" class="btn" style="background: transparent; color: #2e6b32; border: 1px solid #2e6b32; padding: 10px; border-radius: 8px; text-decoration: none; text-align: center;">
+                        <i class="bi bi-eye me-1"></i> Посмотреть услуги
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Информация -->
+        <div class="card border-0 shadow-sm" style="border-radius: 12px;">
+            <div class="card-header" style="background: #f5f7fa; padding: 12px 20px; border-bottom: 1px solid #dee2e6;">
+                <h6 class="mb-0" style="font-weight: 600;"><i class="bi bi-info-circle text-primary me-2"></i> Информация</h6>
+            </div>
+            <div class="card-body" style="padding: 20px;">
+                <div class="alert alert-info" style="background: #eef2fa; border-left: 4px solid #1e3a5f; border-radius: 8px; padding: 16px; margin-bottom: 16px;">
+                    <h6 style="margin-bottom: 8px;"><i class="bi bi-info-circle me-2"></i> Статусы</h6>
+                    <ul style="margin-bottom: 0; padding-left: 20px; font-size: 0.85rem;">
+                        <li><span class="badge" style="background: #e6a017; padding: 2px 8px; border-radius: 4px;">В обработке</span> - новая заявка</li>
+                        <li><span class="badge" style="background: #1e3a5f; color: white; padding: 2px 8px; border-radius: 4px;">В работе</span> - заявка в работе</li>
+                        <li><span class="badge" style="background: #2e6b32; color: white; padding: 2px 8px; border-radius: 4px;">Выполнено</span> - заявка выполнена</li>
+                    </ul>
+                </div>
+                <div class="alert alert-warning" style="background: #fff4e5; border-left: 4px solid #e6a017; border-radius: 8px; padding: 16px;">
+                    <h6 style="margin-bottom: 8px;"><i class="bi bi-exclamation-triangle me-2"></i> Важно</h6>
+                    <p style="margin-bottom: 0; font-size: 0.85rem;">Проверяйте раздел "Требуют внимания" для своевременной обработки старых заявок.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .card {
+        transition: none;
+    }
+
+    .btn {
+        transition: none;
+        cursor: pointer;
+    }
+
+    .btn:hover {
+        opacity: 0.9;
+    }
+
+    .table tr:hover {
+        background-color: #f5f7fa;
+    }
+
+    .progress {
+        border-radius: 3px;
+    }
+
+    .badge {
+        font-weight: 500;
+    }
+</style>
+{% endblock %}

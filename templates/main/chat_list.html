@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block title %}Чаты с пользователями{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="mb-0" style="font-weight: 600; color: #1e2a3a;">
+            <i class="bi bi-chat-dots text-primary me-2"></i> Чаты с пользователями
+        </h1>
+    </div>
+
+    {% if users_data %}
+        <div class="row">
+            {% for data in users_data %}
+            <div class="col-md-6 mb-3">
+                <a href="{% url 'chat_detail' data.user.id %}" style="text-decoration: none; color: inherit;">
+                    <div class="card h-100" style="border: 1px solid #dee2e6; border-radius: 12px;">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <h5 class="card-title mb-1">
+                                        <i class="bi bi-person-circle me-2"></i> {{ data.user.get_full_name|default:data.user.username }}
+                                    </h5>
+                                    <small class="text-muted">{{ data.user.email }}</small>
+                                </div>
+                                {% if data.unread_count > 0 %}
+                                <span class="badge bg-danger rounded-pill">{{ data.unread_count }}</span>
+                                {% endif %}
+                            </div>
+                            {% if data.last_message %}
+                            <p class="card-text mt-3 text-muted small">
+                                <i class="bi bi-clock me-1"></i> {{ data.last_message_time|date:"d.m.Y H:i" }}
+                            </p>
+                            <p class="card-text mb-0" style="color: #1e2a3a;">
+                                {{ data.last_message.message|truncatechars:60 }}
+                            </p>
+                            {% else %}
+                            <p class="card-text text-muted mt-2">Сообщений пока нет</p>
+                            {% endif %}
+                        </div>
+                    </div>
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+    <div class="alert alert-info text-center" style="background: #eef2fa; border-left: 4px solid #1e3a5f; border-radius: 8px;">
+        <i class="bi bi-info-circle me-2"></i> Активных чатов пока нет
+    </div>
+    {% endif %}
+</div>
+
+<style>
+    .card {
+        transition: none;
+    }
+    .card:hover {
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+    .badge {
+        font-size: 0.75rem;
+    }
+</style>
+{% endblock %}

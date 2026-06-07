@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block title %}Подать обращение{% endblock %}
+
+{% block content %}
+<style>
+    .card {
+        border: 1px solid #dee2e6;
+        border-radius: 12px;
+    }
+    .form-control {
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+    }
+    .form-control:focus {
+        outline: none;
+        border-color: #1e3a5f;
+        box-shadow: 0 0 0 2px rgba(30, 58, 95, 0.1);
+    }
+    .btn-primary {
+        background: #1e3a5f;
+        border: none;
+        padding: 10px 24px;
+        border-radius: 8px;
+        color: white;
+    }
+    .btn-primary:hover {
+        background: #152f4f;
+    }
+</style>
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <h1 style="font-weight: 600; color: #1e2a3a;"><i class="bi bi-envelope me-2"></i> Подать обращение</h1>
+        <div class="card mt-3">
+            <div class="card-body">
+                <form method="POST">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="title" class="form-label"><i class="bi bi-tag me-1"></i> Тема обращения</label>
+                        <input type="text" class="form-control" id="title" name="title" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="text" class="form-label"><i class="bi bi-chat-text me-1"></i> Текст обращения</label>
+                        <textarea class="form-control" id="text" name="text" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary"><i class="bi bi-send me-1"></i> Отправить</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

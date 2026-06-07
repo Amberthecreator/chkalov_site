@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Администрация Чкаловского района{% endblock %}</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f7fa;
+            padding-top: 85px;
+            color: #1e2a3a;
+            font-size: 16px;
+            line-height: 1.5;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .navbar {
+            background-color: #1e3a5f !important;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .hero-section {
+            background: linear-gradient(135deg, #1e3a5f 0%, #152b44 100%);
+            color: white;
+            padding: 60px 0;
+            margin-bottom: 40px;
+            border-radius: 0 0 20px 20px;
+        }
+
+        .card {
+            border: 1px solid #dee2e6;
+            border-radius: 12px;
+            transition: box-shadow 0.2s ease;
+            background: white;
+        }
+
+        .card:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        footer {
+            background-color: #1e2a36;
+            color: #e0e6ed;
+            margin-top: 50px;
+            padding: 40px 0;
+        }
+
+        footer a {
+            color: #cbd5e1;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: white;
+        }
+
+        /* Кнопка смены темы */
+        .theme-toggle {
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 30px;
+            padding: 6px 16px;
+            margin-left: 10px;
+            color: white;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        .theme-toggle:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        /* Тёмная тема */
+        body.dark-theme {
+            background: #121212 !important;
+            color: #e0e0e0 !important;
+        }
+        body.dark-theme .navbar {
+            background-color: #0a1a2a !important;
+        }
+        body.dark-theme .card {
+            background: #1e1e1e !important;
+            border-color: #333 !important;
+        }
+        body.dark-theme footer {
+            background-color: #0a0a0a !important;
+        }
+        body.dark-theme .hero-section {
+            background: linear-gradient(135deg, #0a1a2a 0%, #051020 100%);
+        }
+
+        /* Версия для слабовидящих */
+        .special-button {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: #1e3a5f;
+            color: white;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 9999;
+            font-size: 28px;
+            border: none;
+        }
+        .special-panel {
+            position: fixed;
+            bottom: 90px;
+            left: 20px;
+            background: white;
+            border-radius: 12px;
+            padding: 15px;
+            z-index: 9998;
+            width: 260px;
+            display: none;
+            border: 1px solid #dee2e6;
+        }
+        .special-panel button {
+            width: 100%;
+            margin: 5px 0;
+            padding: 10px;
+            border-radius: 8px;
+            background: #f5f7fa;
+            border: none;
+            cursor: pointer;
+        }
+
+        body.special-font {
+            font-size: 18px !important;
+        }
+        body.special-font p, body.special-font li {
+            font-size: 18px !important;
+        }
+        body.special-font h1 { font-size: 28px !important; }
+        body.special-font h2 { font-size: 24px !important; }
+        body.special-font .col-md-3,
+        body.special-font .col-md-4,
+        body.special-font .col-md-6 {
+            width: 100% !important;
+            margin-bottom: 20px !important;
+        }
+        body.special-font .table {
+            overflow-x: auto !important;
+            display: block !important;
+        }
+
+        /* Стили для виджета чата */
+        .chat-widget {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 10000;
+        }
+        .chat-widget-button {
+            width: 60px;
+            height: 60px;
+            background: #1e3a5f;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            transition: all 0.2s;
+            border: none;
+            color: white;
+            font-size: 28px;
+        }
+        .chat-widget-button:hover {
+            transform: scale(1.05);
+            background: #152f4f;
+        }
+        .chat-widget-unread {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #dc3545;
+            color: white;
+            border-radius: 50%;
+            width: 22px;
+            height: 22px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        .chat-widget-window {
+            position: fixed;
+            bottom: 90px;
+            right: 20px;
+            width: 350px;
+            height: 500px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            z-index: 9999;
+            border: 1px solid #dee2e6;
+        }
+        .chat-widget-header {
+            background: #1e3a5f;
+            color: white;
+            padding: 12px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .chat-widget-header h6 {
+            margin: 0;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        .chat-widget-header small {
+            font-size: 11px;
+            opacity: 0.8;
+        }
+        .chat-widget-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+        }
+        .chat-widget-messages {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            background: #f5f7fa;
+            display: flex;
+            flex-direction: column;
+        }
+        .chat-widget-message {
+            margin-bottom: 15px;
+            display: flex;
+            flex-direction: column;
+        }
+        .chat-widget-message.user {
+            align-items: flex-end;
+        }
+        .chat-widget-message.admin {
+            align-items: flex-start;
+        }
+        .chat-widget-bubble {
+            max-width: 80%;
+            padding: 10px 14px;
+            border-radius: 18px;
+            word-wrap: break-word;
+        }
+        .chat-widget-bubble.user {
+            background: #1e3a5f;
+            color: white;
+            border-radius: 18px 4px 18px 18px;
+        }
+        .chat-widget-bubble.admin {
+            background: white;
+            border: 1px solid #dee2e6;
+            border-radius: 4px 18px 18px 18px;
+        }
+        .chat-widget-bubble small {
+            font-size: 10px;
+            opacity: 0.7;
+            display: block;
+            margin-top: 5px;
+        }
+        .chat-widget-input {
+            padding: 15px;
+            border-top: 1px solid #dee2e6;
+            display: flex;
+            gap: 10px;
+            background: white;
+        }
+        .chat-widget-input textarea {
+            flex: 1;
+            padding: 8px 12px;
+            border: 1px solid #dee2e6;
+            border-radius: 20px;
+            resize: none;
+            font-size: 14px;
+            font-family: inherit;
+        }
+        .chat-widget-input button {
+            background: #1e3a5f;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+        }
+        @media (max-width: 576px) {
+            .chat-widget-window {
+                width: calc(100% - 40px);
+                right: 20px;
+                height: 70vh;
+            }
+        }
+    </style>
+
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="bi bi-building me-2"></i>
+                <strong>Администрация Чкаловского района</strong>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link" href="/">Главная</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/news/">Новости</a></li>
+                    {% if user.is_authenticated %}
+                    <li class="nav-item"><a class="nav-link" href="{% url 'favorites_list' %}">
+                        <i class="bi bi-star me-1"></i> Избранное
+                    </a></li>
+                    {% endif %}
+                    {% if user.is_staff %}
+                    <li class="nav-item"><a class="nav-link" href="{% url 'chat_list' %}">
+                        <i class="bi bi-chat-dots me-1"></i> Чаты с пользователями
+                        <span id="unread-badge" class="badge bg-danger rounded-pill ms-1" style="display: none;">0</span>
+                    </a></li>
+                    <li class="nav-item"><a class="nav-link" href="/manage/news/">
+                        <i class="bi bi-gear me-1"></i> Управление новостями
+                    </a></li>
+                    {% endif %}
+                    <li class="nav-item"><a class="nav-link" href="/services/">Услуги</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/documents/">Документы</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'about_region' %}">
+                        <i class="bi bi-info-circle me-1"></i> О районе
+                    </a></li>
+                    <li class="nav-item"><a class="nav-link" href="/map/">Карта</a></li>
+                </ul>
+                <div class="navbar-nav">
+                    {% if user.is_authenticated %}
+                    <a class="nav-link" href="/profile/">{{ user.username }}</a>
+                    <a class="nav-link" href="/logout/">Выйти</a>
+                    {% else %}
+                    <a class="nav-link" href="/login/">Войти</a>
+                    <a class="btn btn-outline-light ms-2" href="/register/">Регистрация</a>
+                    {% endif %}
+                    <button class="theme-toggle" id="themeToggle">🌙 Тёмная тема</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        {% if messages %}
+        <div class="mt-4">
+            {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} alert-dismissible fade show">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5>Администрация</h5>
+                    <p>Чкаловского района г. Екатеринбурга</p>
+                    <p>ул. Белореченская, 21</p>
+                    <p>+7 (343) 222-22-22</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Режим работы</h5>
+                    <p>Пн-Чт: 9:00-18:00, Пт: 9:00-17:00</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Быстрые ссылки</h5>
+                    <p><a href="/news/">Новости района</a></p>
+                    <p><a href="/services/">Электронные услуги</a></p>
+                </div>
+            </div>
+            <hr>
+            <p>© 2024 Администрация Чкаловского района</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Тёмная тема
+        const themeToggle = document.getElementById('themeToggle');
+        if (localStorage.getItem('darkTheme') === 'true') {
+            document.body.classList.add('dark-theme');
+            themeToggle.innerHTML = '☀️ Светлая тема';
+        }
+        themeToggle.onclick = function() {
+            document.body.classList.toggle('dark-theme');
+            const isDark = document.body.classList.contains('dark-theme');
+            localStorage.setItem('darkTheme', isDark);
+            themeToggle.innerHTML = isDark ? '☀️ Светлая тема' : '🌙 Тёмная тема';
+        }
+
+        // Слабовидящие
+        function applyFont() {
+            if (localStorage.getItem('specialFont') === 'true') {
+                document.body.classList.add('special-font');
+            } else {
+                document.body.classList.remove('special-font');
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const btn = document.getElementById('specialButton');
+            const panel = document.getElementById('specialPanel');
+            const fontSizeBtn = document.getElementById('btnFontSize');
+            const resetBtn = document.getElementById('btnReset');
+
+            if (btn) {
+                btn.onclick = function(e) {
+                    e.stopPropagation();
+                    if (panel) panel.style.display = panel.style.display === 'block' ? 'none' : 'block';
+                }
+            }
+            if (fontSizeBtn) {
+                fontSizeBtn.onclick = function() {
+                    localStorage.setItem('specialFont', localStorage.getItem('specialFont') !== 'true' ? 'true' : 'false');
+                    applyFont();
+                }
+            }
+            if (resetBtn) {
+                resetBtn.onclick = function() {
+                    localStorage.setItem('specialFont', 'false');
+                    applyFont();
+                    if (panel) panel.style.display = 'none';
+                }
+            }
+            document.addEventListener('click', function(e) {
+                if (panel && btn && !panel.contains(e.target) && !btn.contains(e.target)) {
+                    panel.style.display = 'none';
+                }
+            });
+            applyFont();
+        });
+
+        // Счётчик непрочитанных сообщений для администратора
+        {% if user.is_staff %}
+        async function updateUnreadCount() {
+            try {
+                const response = await fetch('{% url 'chat_unread_count' %}');
+                const data = await response.json();
+                const badge = document.getElementById('unread-badge');
+                if (badge) {
+                    if (data.count > 0) {
+                        badge.textContent = data.count;
+                        badge.style.display = 'inline-block';
+                    } else {
+                        badge.style.display = 'none';
+                    }
+                }
+            } catch (error) {
+                console.error('Ошибка получения счётчика:', error);
+            }
+        }
+        updateUnreadCount();
+        setInterval(updateUnreadCount, 5000);
+        {% endif %}
+    </script>
+
+    <div class="special-button" id="specialButton">👁️</div>
+    <div class="special-panel" id="specialPanel">
+        <h6>Версия для слабовидящих</h6>
+        <button id="btnFontSize">🔤 Крупный шрифт</button>
+        <button id="btnReset">🔄 Сбросить</button>
+    </div>
+
+    <!-- Виджет чата для пользователей -->
+    {% if user.is_authenticated and not user.is_staff %}
+    <div class="chat-widget">
+        <div class="chat-widget-button" id="chatWidgetButton">
+            💬
+            <span id="chatWidgetUnread" class="chat-widget-unread" style="display: none;">0</span>
+        </div>
+        <div class="chat-widget-window" id="chatWidgetWindow">
+            <div class="chat-widget-header">
+                <div>
+                    <h6><i class="bi bi-headset me-2"></i> Сотрудник Администрации</h6>
+                    <small>Чкаловского района</small>
+                </div>
+                <button class="chat-widget-close" id="chatWidgetClose">✕</button>
+            </div>
+            <div class="chat-widget-messages" id="chatWidgetMessages">
+                <div class="text-center text-muted py-5">
+                    <i class="bi bi-chat fs-1"></i>
+                    <p class="mt-2 mb-0 small">Напишите ваш вопрос</p>
+                    <p class="small">Мы ответим в ближайшее время</p>
+                </div>
+            </div>
+            <div class="chat-widget-input">
+                {% csrf_token %}
+                <textarea id="chatWidgetText" rows="1" placeholder="Напишите сообщение..."></textarea>
+                <button id="chatWidgetSend">
+                    <i class="bi bi-send"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            const widgetButton = document.getElementById('chatWidgetButton');
+            const widgetWindow = document.getElementById('chatWidgetWindow');
+            const widgetClose = document.getElementById('chatWidgetClose');
+            const widgetMessages = document.getElementById('chatWidgetMessages');
+            const widgetText = document.getElementById('chatWidgetText');
+            const widgetSend = document.getElementById('chatWidgetSend');
+            const widgetUnread = document.getElementById('chatWidgetUnread');
+            const csrfToken = document.querySelector('[name=csrfmiddlewaretoken]')?.value;
+
+            let isOpen = false;
+            let lastMessageId = 0;
+
+            async function loadMessages() {
+                try {
+                    const response = await fetch('/chat/api/messages/');
+                    const data = await response.json();
+                    if (data.messages && data.messages.length > 0) {
+                        widgetMessages.innerHTML = '';
+                        data.messages.forEach(msg => {
+                            const isUser = msg.is_from_user;
+                            const messageDiv = document.createElement('div');
+                            messageDiv.className = `chat-widget-message ${isUser ? 'user' : 'admin'}`;
+                            const bubbleDiv = document.createElement('div');
+                            bubbleDiv.className = `chat-widget-bubble ${isUser ? 'user' : 'admin'}`;
+                            bubbleDiv.innerHTML = `
+                                ${msg.message.replace(/\n/g, '<br>')}
+                                <small>${msg.created_at}</small>
+                            `;
+                            messageDiv.appendChild(bubbleDiv);
+                            widgetMessages.appendChild(messageDiv);
+                        });
+                        widgetMessages.scrollTop = widgetMessages.scrollHeight;
+                        if (data.messages.length > 0) {
+                            lastMessageId = data.messages[data.messages.length - 1].id;
+                        }
+                    }
+                } catch (error) {
+                    console.error('Ошибка загрузки сообщений:', error);
+                }
+            }
+
+            async function sendMessage() {
+                const message = widgetText.value.trim();
+                if (!message) return;
+
+                widgetText.value = '';
+                widgetText.style.height = 'auto';
+
+                try {
+                    const formData = new FormData();
+                    formData.append('message', message);
+                    const response = await fetch('/chat/api/send/', {
+                        method: 'POST',
+                        body: formData,
+                        headers: {
+                            'X-CSRFToken': csrfToken,
+                            'X-Requested-With': 'XMLHttpRequest'
+                        }
+                    });
+                    if (response.ok) {
+                        loadMessages();
+                    } else {
+                        widgetText.value = message;
+                        alert('Ошибка отправки сообщения. Попробуйте позже.');
+                    }
+                } catch (error) {
+                    console.error('Ошибка отправки:', error);
+                    widgetText.value = message;
+                    alert('Ошибка отправки сообщения. Проверьте соединение.');
+                }
+            }
+
+            async function updateUnreadCount() {
+                try {
+                    const response = await fetch('/chat/api/unread_count/');
+                    const data = await response.json();
+                    if (widgetUnread) {
+                        if (data.count > 0) {
+                            widgetUnread.textContent = data.count;
+                            widgetUnread.style.display = 'flex';
+                        } else {
+                            widgetUnread.style.display = 'none';
+                        }
+                    }
+                } catch (error) {
+                    console.error('Ошибка получения счётчика:', error);
+                }
+            }
+
+            if (widgetButton) {
+                widgetButton.onclick = function(e) {
+                    e.stopPropagation();
+                    if (widgetWindow.style.display === 'flex') {
+                        widgetWindow.style.display = 'none';
+                        isOpen = false;
+                    } else {
+                        widgetWindow.style.display = 'flex';
+                        isOpen = true;
+                        loadMessages();
+                        fetch('/chat/api/mark_read/', { method: 'POST', headers: { 'X-CSRFToken': csrfToken } }).catch(e => console.error(e));
+                        if (widgetUnread) widgetUnread.style.display = 'none';
+                    }
+                }
+            }
+
+            if (widgetClose) {
+                widgetClose.onclick = function() {
+                    widgetWindow.style.display = 'none';
+                    isOpen = false;
+                }
+            }
+
+            if (widgetSend) {
+                widgetSend.onclick = sendMessage;
+            }
+
+            if (widgetText) {
+                widgetText.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter' && !e.shiftKey) {
+                        e.preventDefault();
+                        sendMessage();
+                    }
+                });
+            }
+
+            setInterval(function() {
+                if (isOpen) {
+                    loadMessages();
+                } else {
+                    updateUnreadCount();
+                }
+            }, 3000);
+
+            updateUnreadCount();
+        })();
+    </script>
+    {% endif %}
+
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

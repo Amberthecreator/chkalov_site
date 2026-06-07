@@ -1,0 +1,127 @@
+{% extends 'base.html' %}
+
+{% block title %}Новости района{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h1 class="mb-0" style="font-weight: 600; color: #1e2a3a;">
+                    <i class="bi bi-newspaper text-primary me-2"></i> Новости Чкаловского района
+                </h1>
+                {% if user.is_authenticated %}
+                <a href="{% url 'favorites_list' %}" class="btn btn-outline-primary">
+                    <i class="bi bi-star me-1"></i> Избранное
+                </a>
+                {% endif %}
+            </div>
+
+            <!-- ФОРМА ПОИСКА -->
+            <div class="card mb-4 p-3">
+                <form method="get" class="d-flex gap-2">
+                    <input type="text" name="q" class="form-control form-control-lg"
+                           placeholder="Поиск по заголовку, содержанию или категории..."
+                           value="{{ search_query }}">
+                    <button type="submit" class="btn btn-primary btn-lg">
+                        <i class="bi bi-search me-1"></i> Найти
+                    </button>
+                    {% if search_query %}
+                    <a href="{% url 'news_list' %}" class="btn btn-outline-secondary btn-lg">
+                        <i class="bi bi-x-lg"></i> Сбросить
+                    </a>
+                    {% endif %}
+                </form>
+            </div>
+
+            {% if search_query %}
+            <div class="alert alert-info mb-3">
+                <i class="bi bi-info-circle me-2"></i> Результаты поиска по запросу: <strong>"{{ search_query }}"</strong>
+            </div>
+            {% endif %}
+
+            {% if page_obj %}
+                {% for news_item in page_obj %}
+                <div class="card mb-4" style="border: 1px solid #dee2e6; border-radius: 12px;">
+                    <div class="card-body" style="padding: 24px;">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <h3 style="font-weight: 600; color: #1e2a3a; margin-bottom: 12px; flex: 1;">
+                                {{ news_item.title }}
+                            </h3>
+                            {% if user.is_authenticated %}
+                                {% if news_item.id in favorites_ids %}
+                                <a href="{% url 'remove_from_favorites' news_item.id %}" class="btn btn-sm btn-outline-danger ms-3" title="Удалить из избранного">
+                                    <i class="bi bi-star-fill"></i>
+                                </a>
+                                {% else %}
+                                <a href="{% url 'add_to_favorites' news_item.id %}" class="btn btn-sm btn-outline-secondary ms-3" title="В избранное">
+                                    <i class="bi bi-star"></i>
+                                </a>
+                                {% endif %}
+                            {% endif %}
+                        </div>
+                        <p style="color: #5a6874; margin-bottom: 16px; font-size: 0.9rem;">
+                            <i class="bi bi-calendar3 me-1"></i> {{ news_item.pub_date|date:"d.m.Y H:i" }}
+                            {% if news_item.category %}
+                            <span style="margin-left: 16px;"><i class="bi bi-tag me-1"></i> {{ news_item.category.name }}</span>
+                            {% endif %}
+                        </p>
+                        <p style="color: #1e2a3a; line-height: 1.5; margin-bottom: 20px;">
+                            {{ news_item.content|truncatechars:200 }}
+                        </p>
+                        <a href="{% url 'news_detail' news_item.id %}" class="btn btn-primary" style="background: #1e3a5f; color: white; padding: 8px 20px; border-radius: 8px; text-decoration: none; display: inline-block;">
+                            <i class="bi bi-arrow-right me-1"></i> Читать полностью
+                        </a>
+                    </div>
+                </div>
+                {% endfor %}
+
+                {% if page_obj.has_other_pages %}
+                <nav class="mt-4">
+                    <ul class="pagination justify-content-center">
+                        {% if page_obj.has_previous %}
+                        <li class="page-item">
+                            <a class="page-link" href="?page={{ page_obj.previous_page_number }}{% if search_query %}&q={{ search_query }}{% endif %}">← Назад</a>
+                        </li>
+                        {% endif %}
+
+                        {% for num in page_obj.paginator.page_range %}
+                            {% if page_obj.number == num %}
+                            <li class="page-item active"><span class="page-link">{{ num }}</span></li>
+                            {% elif num > page_obj.number|add:-3 and num < page_obj.number|add:3 %}
+                            <li class="page-item"><a class="page-link" href="?page={{ num }}{% if search_query %}&q={{ search_query }}{% endif %}">{{ num }}</a></li>
+                            {% endif %}
+                        {% endfor %}
+
+                        {% if page_obj.has_next %}
+                        <li class="page-item">
+                            <a class="page-link" href="?page={{ page_obj.next_page_number }}{% if search_query %}&q={{ search_query }}{% endif %}">Вперёд →</a>
+                        </li>
+                        {% endif %}
+                    </ul>
+                </nav>
+                {% endif %}
+
+            {% else %}
+            <div class="alert alert-info text-center" style="background: #eef2fa; border-left: 4px solid #1e3a5f; padding: 16px; border-radius: 8px;">
+                <i class="bi bi-info-circle me-2"></i>
+                {% if search_query %}
+                    По вашему запросу "{{ search_query }}" ничего не найдено.
+                {% else %}
+                    Новостей пока нет
+                {% endif %}
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<style>
+    .card { transition: none; }
+    .card:hover { box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); }
+    .btn { transition: none; cursor: pointer; font-weight: 500; }
+    .btn:hover { opacity: 0.9; }
+    .page-link { color: #1e3a5f; }
+    .page-item.active .page-link { background-color: #1e3a5f; border-color: #1e3a5f; }
+</style>
+{% endblock %}

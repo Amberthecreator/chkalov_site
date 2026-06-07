@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+            <h3 class="mb-0"><i class="bi bi-pencil-square me-2"></i> {{ title }}</h3>
+        </div>
+        <div class="card-body">
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Заголовок</label>
+                    {{ form.title }}
+                    {% if form.title.errors %}
+                    <div class="text-danger small">{{ form.title.errors }}</div>
+                    {% endif %}
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Категория</label>
+                    {{ form.category }}
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Содержание</label>
+                    {{ form.content }}
+                    <div class="form-text text-muted">Поддерживается HTML-разметка</div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Изображение</label>
+                    {{ form.image }}
+                    {% if form.instance.image %}
+                    <div class="mt-2">
+                        <img src="{{ form.instance.image.url }}" alt="Текущее изображение" style="max-height: 150px; border-radius: 8px;">
+                        <div class="form-text text-muted">Текущее изображение. Загрузите новое, чтобы заменить.</div>
+                    </div>
+                    {% endif %}
+                </div>
+
+                <div class="mb-3 form-check">
+                    {{ form.is_published }}
+                    <label class="form-check-label fw-bold">Опубликовать сразу</label>
+                    <div class="form-text text-muted">Если снять галочку, новость будет сохранена как черновик и не будет видна пользователям.</div>
+                </div>
+
+                <hr>
+                <div class="d-flex justify-content-between">
+                    <a href="{% url 'admin_news_list' %}" class="btn btn-secondary">
+                        <i class="bi bi-arrow-left me-1"></i> Назад
+                    </a>
+                    <button type="submit" class="btn btn-success">
+                        <i class="bi bi-save me-1"></i> Сохранить
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

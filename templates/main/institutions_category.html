@@ -1,0 +1,144 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ category.name }} - Чкаловский район{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/">Главная</a></li>
+            <li class="breadcrumb-item"><a href="{% url 'about_region' %}">О районе</a></li>
+            <li class="breadcrumb-item"><a href="{% url 'about_institutions' %}">Учреждения района</a></li>
+            <li class="breadcrumb-item active" aria-current="page">{{ category.name }}</li>
+        </ol>
+    </nav>
+
+    <div class="row">
+        <!-- Боковое меню -->
+        <div class="col-md-3 mb-4">
+            <div class="card" style="border: 1px solid #dee2e6; border-radius: 12px;">
+                <div class="card-header" style="background: #1e3a5f; color: white; border-radius: 12px 12px 0 0;">
+                    <h5 class="mb-0">О районе</h5>
+                </div>
+                <div class="list-group list-group-flush">
+                    <a href="{% url 'about_region' %}" class="list-group-item list-group-item-action">
+                        <i class="bi bi-info-circle me-2"></i> Общая информация
+                    </a>
+                    <a href="{% url 'about_history' %}" class="list-group-item list-group-item-action">
+                        <i class="bi bi-clock-history me-2"></i> История района
+                    </a>
+                    <a href="{% url 'about_institutions' %}" class="list-group-item list-group-item-action active" style="background: #eef2fa; color: #1e3a5f; font-weight: 500;">
+                        <i class="bi bi-building me-2"></i> Учреждения района
+                    </a>
+                    <a href="{% url 'about_cooperation' %}" class="list-group-item list-group-item-action">
+                        <i class="bi bi-handshake me-2"></i> Сотрудничество
+                    </a>
+                    <a href="{% url 'about_deputies' %}" class="list-group-item list-group-item-action">
+                        <i class="bi bi-people me-2"></i> Депутаты района
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Основное содержание -->
+        <div class="col-md-9">
+            <div class="card" style="border: 1px solid #dee2e6; border-radius: 12px;">
+                <div class="card-body" style="padding: 30px;">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h1 style="font-weight: 600; color: #1e2a3a; margin-bottom: 0;">
+                            <i class="bi bi-building text-primary me-2"></i> {{ category.name }}
+                        </h1>
+                        <a href="{% url 'about_institutions' %}" class="btn btn-outline-primary btn-sm">
+                            <i class="bi bi-arrow-left me-1"></i> Ко всем категориям
+                        </a>
+                    </div>
+
+                    {% if institutions %}
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Название</th>
+                                        <th>Адрес</th>
+                                        <th>Телефон</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for inst in institutions %}
+                                    <tr>
+                                        <td>
+                                            {% if inst.website %}
+                                                <a href="{{ inst.website }}" target="_blank" class="institution-link">
+                                                    {{ inst.name }}
+                                                    <br>
+                                                    <small class="site-domain">{{ inst.website|cut:"https://"|cut:"http://"|cut:"www."|truncatechars:45 }}</small>
+                                                </a>
+                                            {% else %}
+                                                {{ inst.name }}
+                                            {% endif %}
+                                            {% if inst.vk_url %}
+                                                <a href="{{ inst.vk_url }}" target="_blank" class="vk-link ms-2" title="Группа ВКонтакте">
+                                                    <i class="bi bi-vk"></i>
+                                                </a>
+                                            {% endif %}
+                                        </td>
+                                        <td>{{ inst.address|default:"—" }}</td>
+                                        <td>{{ inst.phone|default:"—" }}</td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% else %}
+                        <div class="alert alert-info">
+                            В этой категории пока нет учреждений
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .list-group-item-action:hover {
+        background-color: #eef2fa;
+    }
+    .list-group-item-action.active {
+        background-color: #eef2fa !important;
+        border-color: #dee2e6 !important;
+        color: #1e3a5f !important;
+    }
+    .table th {
+        background-color: #f5f7fa;
+        font-weight: 600;
+    }
+    .institution-link {
+        color: #1e3a5f;
+        text-decoration: underline;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 3px;
+        font-weight: 500;
+        display: inline-block;
+    }
+    .institution-link:hover {
+        color: #0d6efd;
+    }
+    .site-domain {
+        font-size: 0.7rem;
+        color: #6c757d;
+        font-weight: normal;
+        display: block;
+        margin-top: 2px;
+    }
+    .vk-link {
+        color: #4c75a3;
+        text-decoration: none;
+        font-size: 1.1rem;
+        margin-left: 8px;
+    }
+    .vk-link:hover {
+        color: #0077ff;
+    }
+</style>
+{% endblock %}

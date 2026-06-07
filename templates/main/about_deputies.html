@@ -1,0 +1,185 @@
+{% extends 'base.html' %}
+
+{% block title %}Депутаты района - Чкаловский район{% endblock %}
+
+{% load static %}
+
+{% block content %}
+<div class="container mt-4">
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/">Главная</a></li>
+            <li class="breadcrumb-item"><a href="{% url 'about_region' %}">О районе</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Депутаты района</li>
+        </ol>
+    </nav>
+
+    <div class="row">
+        <!-- Боковое меню -->
+        <div class="col-md-3 mb-4">
+            <div class="card" style="border: 1px solid #dee2e6; border-radius: 12px;">
+                <div class="card-header" style="background: #1e3a5f; color: white; border-radius: 12px 12px 0 0;">
+                    <h5 class="mb-0">О районе</h5>
+                </div>
+                <div class="list-group list-group-flush">
+                    <a href="{% url 'about_region' %}" class="list-group-item list-group-item-action">
+                        <i class="bi bi-info-circle me-2"></i> Общая информация
+                    </a>
+                    <a href="{% url 'about_history' %}" class="list-group-item list-group-item-action">
+                        <i class="bi bi-clock-history me-2"></i> История района
+                    </a>
+                    <a href="{% url 'about_institutions' %}" class="list-group-item list-group-item-action">
+                        <i class="bi bi-building me-2"></i> Учреждения района
+                    </a>
+                    <a href="{% url 'about_cooperation' %}" class="list-group-item list-group-item-action">
+                        <i class="bi bi-handshake me-2"></i> Сотрудничество
+                    </a>
+                    <a href="{% url 'about_deputies' %}" class="list-group-item list-group-item-action active" style="background: #eef2fa; color: #1e3a5f; font-weight: 500;">
+                        <i class="bi bi-people me-2"></i> Депутаты района
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Основное содержание -->
+        <div class="col-md-9">
+            <div class="card" style="border: 1px solid #dee2e6; border-radius: 12px;">
+                <div class="card-body" style="padding: 30px;">
+                    <h1 style="font-weight: 600; color: #1e2a3a; margin-bottom: 20px;">
+                        <i class="bi bi-people text-primary me-2"></i> Депутаты Чкаловского района
+                    </h1>
+                    <p class="text-muted mb-4">Депутаты Екатеринбургской городской Думы, избранные от Чкаловского района</p>
+
+                    <!-- Депутат 1: Харитонова Марина Павловна -->
+                    <div class="deputy-card mb-5">
+                        <div class="row">
+                            <div class="col-md-3 text-center">
+                                <img src="{% static 'main/images/deputy1.png' %}" class="img-fluid rounded-circle" alt="Харитонова М.П." style="width: 150px; height: 150px; object-fit: cover;" onerror="this.src='https://via.placeholder.com/150?text=Нет+фото'">
+                            </div>
+                            <div class="col-md-9">
+                                <h3 style="font-weight: 600; color: #1e3a5f;">Харитонова Марина Павловна</h3>
+                                <p class="text-muted"><i class="bi bi-pin-map me-1"></i> Чкаловский район, округ №21</p>
+                                <div class="deputy-info">
+                                    <p><i class="bi bi-geo-alt me-2 text-primary"></i> <strong>Прием граждан:</strong> ул. 8 Марта, 179 (кнопка домофона – 1К)</p>
+                                    <p><i class="bi bi-clock me-2 text-primary"></i> <strong>Часы приема:</strong> понедельник с 14:00 до 18:00, четверг с 09:00 до 13:00</p>
+                                    <p><i class="bi bi-person me-2 text-primary"></i> <strong>Помощник депутата:</strong> Кондрина Наталия Ивановна</p>
+                                    <p><i class="bi bi-telephone me-2 text-primary"></i> <strong>Телефон:</strong> +7 922 293-22-07</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Депутат 2: Сергин Дмитрий Рифович -->
+                    <div class="deputy-card mb-5">
+                        <div class="row">
+                            <div class="col-md-3 text-center">
+                                <img src="{% static 'main/images/deputy2.png' %}" class="img-fluid rounded-circle" alt="Сергин Д.Р." style="width: 150px; height: 150px; object-fit: cover;" onerror="this.src='https://via.placeholder.com/150?text=Нет+фото'">
+                            </div>
+                            <div class="col-md-9">
+                                <h3 style="font-weight: 600; color: #1e3a5f;">Сергин Дмитрий Рифович</h3>
+                                <p class="text-muted"><i class="bi bi-pin-map me-1"></i> Чкаловский район, округ №22</p>
+                                <div class="deputy-info">
+                                    <p><i class="bi bi-geo-alt me-2 text-primary"></i> <strong>Прием граждан:</strong> пер. Ремесленный, 7</p>
+                                    <p><i class="bi bi-clock me-2 text-primary"></i> <strong>Часы приема:</strong> понедельник с 10:00 до 14:00, четверг с 14:00 до 18:00</p>
+                                    <p><i class="bi bi-person me-2 text-primary"></i> <strong>Помощники депутата:</strong> Пузина Ирина Апполоновна, Лопатин Сергей Александрович</p>
+                                    <p><i class="bi bi-telephone me-2 text-primary"></i> <strong>Телефон:</strong> +7 982 664-82-57</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Депутат 3: Бондаренко Елена Вениаминовна -->
+                    <div class="deputy-card mb-5">
+                        <div class="row">
+                            <div class="col-md-3 text-center">
+                                <img src="{% static 'main/images/deputy3.png' %}" class="img-fluid rounded-circle" alt="Бондаренко Е.В." style="width: 150px; height: 150px; object-fit: cover;" onerror="this.src='https://via.placeholder.com/150?text=Нет+фото'">
+                            </div>
+                            <div class="col-md-9">
+                                <h3 style="font-weight: 600; color: #1e3a5f;">Бондаренко Елена Вениаминовна</h3>
+                                <p class="text-muted"><i class="bi bi-pin-map me-1"></i> Чкаловский район, округ №23</p>
+                                <div class="deputy-info">
+                                    <p><i class="bi bi-geo-alt me-2 text-primary"></i> <strong>Прием граждан:</strong> ул. 8 Марта, 179 (кнопка домофона – 1К)</p>
+                                    <p><i class="bi bi-clock me-2 text-primary"></i> <strong>Часы приема:</strong> вторник с 10:00 до 13:00, четверг с 14:00 до 17:00</p>
+                                    <p><i class="bi bi-person me-2 text-primary"></i> <strong>Помощник:</strong> Серякова Елена Александровна</p>
+                                    <p><i class="bi bi-envelope me-2 text-primary"></i> <strong>Email:</strong> bondarenko_ev@egd.ru</p>
+                                    <p><i class="bi bi-telephone me-2 text-primary"></i> <strong>Телефон:</strong> 266-55-46, +7 982 693-88-86</p>
+                                    <p class="text-muted small mt-2"><i class="bi bi-info-circle me-1"></i> Личный прием депутата: по предварительной записи через помощника</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Депутат 4: Сомиков Виктор Александрович -->
+                    <div class="deputy-card mb-5">
+                        <div class="row">
+                            <div class="col-md-3 text-center">
+                                <img src="{% static 'main/images/deputy4.png' %}" class="img-fluid rounded-circle" alt="Сомиков В.А." style="width: 150px; height: 150px; object-fit: cover;" onerror="this.src='https://via.placeholder.com/150?text=Нет+фото'">
+                            </div>
+                            <div class="col-md-9">
+                                <h3 style="font-weight: 600; color: #1e3a5f;">Сомиков Виктор Александрович</h3>
+                                <p class="text-muted"><i class="bi bi-pin-map me-1"></i> Чкаловский район, округ №24</p>
+                                <div class="deputy-info">
+                                    <p><i class="bi bi-geo-alt me-2 text-primary"></i> <strong>Прием граждан:</strong> ул. Грибоедова, 15</p>
+                                    <p><i class="bi bi-clock me-2 text-primary"></i> <strong>Часы приема:</strong> понедельник, среда, пятница с 10:00 до 15:00</p>
+                                    <p><i class="bi bi-person me-2 text-primary"></i> <strong>Помощник депутата:</strong> Мартыненко Оксана Викторовна</p>
+                                    <p><i class="bi bi-telephone me-2 text-primary"></i> <strong>Телефон:</strong> +7 912 697-49-89</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Депутат 5: Павленко Сергей Александрович -->
+                    <div class="deputy-card mb-5">
+                        <div class="row">
+                            <div class="col-md-3 text-center">
+                                <img src="{% static 'main/images/deputy5.png' %}" class="img-fluid rounded-circle" alt="Павленко С.А." style="width: 150px; height: 150px; object-fit: cover;" onerror="this.src='https://via.placeholder.com/150?text=Нет+фото'">
+                            </div>
+                            <div class="col-md-9">
+                                <h3 style="font-weight: 600; color: #1e3a5f;">Павленко Сергей Александрович</h3>
+                                <p class="text-muted"><i class="bi bi-pin-map me-1"></i> Чкаловский район, округ №25</p>
+                                <div class="deputy-info">
+                                    <p><i class="bi bi-geo-alt me-2 text-primary"></i> <strong>Прием граждан:</strong></p>
+                                    <ul class="ms-4 mb-2">
+                                        <li>ДК «Елизаветинский» (ул. Бисертская, 14) — каждый последний четверг месяца, с 13:00 до 15:00</li>
+                                        <li>п. Шабровский (ул. Ленина, 24, здание администрации) — последний четверг месяца с 10:00 до 12:00</li>
+                                        <li>с. Горный Щит (ул. Ленина, 12, здание администрации) — последний четверг месяца с 13:00 до 15:00</li>
+                                    </ul>
+                                    <p><i class="bi bi-person me-2 text-primary"></i> <strong>Помощник:</strong> Васильев Никита Евгеньевич</p>
+                                    <p><i class="bi bi-telephone me-2 text-primary"></i> <strong>Телефон:</strong> +7 902 265-67-06</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .list-group-item-action:hover {
+        background-color: #eef2fa;
+    }
+    .list-group-item-action.active {
+        background-color: #eef2fa !important;
+        border-color: #dee2e6 !important;
+        color: #1e3a5f !important;
+    }
+    .deputy-card {
+        border-bottom: 1px solid #dee2e6;
+        padding-bottom: 20px;
+    }
+    .deputy-card:last-child {
+        border-bottom: none;
+    }
+    .deputy-info p {
+        margin-bottom: 5px;
+        line-height: 1.5;
+    }
+    .deputy-info ul li {
+        margin-bottom: 5px;
+        line-height: 1.5;
+    }
+</style>
+{% endblock %}

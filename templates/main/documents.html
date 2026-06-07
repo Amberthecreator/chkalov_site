@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+
+{% block title %}Документы{% endblock %}
+
+{% block content %}
+<style>
+    .card {
+        border: 1px solid #dee2e6;
+        border-radius: 12px;
+    }
+    .doc-item {
+        display: block;
+        padding: 16px;
+        border-bottom: 1px solid #dee2e6;
+        text-decoration: none;
+        color: inherit;
+    }
+    .doc-item:last-child {
+        border-bottom: none;
+    }
+    .doc-item:hover {
+        background-color: #f5f7fa;
+    }
+</style>
+
+<h1 class="mb-4" style="font-weight: 600; color: #1e2a3a;"><i class="bi bi-file-earmark-text me-2"></i> Документы</h1>
+
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title"><i class="bi bi-files me-2"></i> Нормативные документы</h5>
+        <div>
+            <a href="/media/documents/Устав.pdf" class="doc-item" download>
+                <div class="d-flex justify-content-between">
+                    <h6><i class="bi bi-file-pdf text-danger me-2"></i> Устав муниципального образования</h6>
+                    <small>PDF</small>
+                </div>
+                <p class="mb-0 text-muted small">Основной документ муниципального образования</p>
+                <small><i class="bi bi-download"></i> Скачать</small>
+            </a>
+            <a href="/media/documents/Бюджет_2026.pdf" class="doc-item" download>
+                <div class="d-flex justify-content-between">
+                    <h6><i class="bi bi-file-pdf text-danger me-2"></i> Бюджет района на 2026 год</h6>
+                    <small>PDF</small>
+                </div>
+                <p class="mb-0 text-muted small">Бюджет Чкаловского района на текущий год</p>
+                <small><i class="bi bi-download"></i> Скачать</small>
+            </a>
+            <a href="/media/documents/Об_утверждении_правил_благоустройства.pdf" class="doc-item" download>
+                <div class="d-flex justify-content-between">
+                    <h6><i class="bi bi-file-pdf text-danger me-2"></i> Правила благоустройства</h6>
+                    <small>PDF</small>
+                </div>
+                <p class="mb-0 text-muted small">Правила благоустройства территории района</p>
+                <small><i class="bi bi-download"></i> Скачать</small>
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="card mt-4">
+    <div class="card-body">
+        <h5 class="card-title"><i class="bi bi-file-earmark-arrow-down me-2"></i> Формы заявлений</h5>
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h6><i class="bi bi-file-earmark-arrow-down text-primary"></i> Заявление на субсидию</h6>
+                        <p>Форма заявления на получение жилищной субсидии</p>
+                        <a href="/media/forms/Заявление_на_субсидию.pdf" class="btn btn-sm btn-outline-primary" download>
+                            <i class="bi bi-download me-1"></i> Скачать форму
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 mb-3">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h6><i class="bi bi-file-earmark-arrow-down text-success"></i> Заявление на разрешение</h6>
+                        <p>Форма заявления на разрешение строительства</p>
+                        <a href="/media/forms/Заявление_на_разрешение_строительства.pdf" class="btn btn-sm btn-outline-success" download>
+                            <i class="bi bi-download me-1"></i> Скачать форму
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

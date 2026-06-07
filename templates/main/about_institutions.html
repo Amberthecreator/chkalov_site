@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+
+{% block title %}Учреждения района - Чкаловский район{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/">Главная</a></li>
+            <li class="breadcrumb-item"><a href="{% url 'about_region' %}">О районе</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Учреждения района</li>
+        </ol>
+    </nav>
+
+    <div class="row">
+        <!-- Боковое меню -->
+        <div class="col-md-3 mb-4">
+            <div class="card" style="border: 1px solid #dee2e6; border-radius: 12px;">
+                <div class="card-header" style="background: #1e3a5f; color: white; border-radius: 12px 12px 0 0;">
+                    <h5 class="mb-0">О районе</h5>
+                </div>
+                <div class="list-group list-group-flush">
+                    <a href="{% url 'about_region' %}" class="list-group-item list-group-item-action">
+                        <i class="bi bi-info-circle me-2"></i> Общая информация
+                    </a>
+                    <a href="{% url 'about_history' %}" class="list-group-item list-group-item-action">
+                        <i class="bi bi-clock-history me-2"></i> История района
+                    </a>
+                    <a href="{% url 'about_institutions' %}" class="list-group-item list-group-item-action active" style="background: #eef2fa; color: #1e3a5f; font-weight: 500;">
+                        <i class="bi bi-building me-2"></i> Учреждения района
+                    </a>
+                    <a href="{% url 'about_cooperation' %}" class="list-group-item list-group-item-action">
+                        <i class="bi bi-handshake me-2"></i> Сотрудничество
+                    </a>
+                    <a href="{% url 'about_deputies' %}" class="list-group-item list-group-item-action">
+                        <i class="bi bi-people me-2"></i> Депутаты района
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Основное содержание -->
+        <div class="col-md-9">
+            <div class="card" style="border: 1px solid #dee2e6; border-radius: 12px;">
+                <div class="card-body" style="padding: 30px;">
+                    <h1 style="font-weight: 600; color: #1e2a3a; margin-bottom: 20px;">
+                        <i class="bi bi-building text-primary me-2"></i> Учреждения Чкаловского района
+                    </h1>
+                    <p class="text-muted mb-4">Полный список учреждений, организаций и служб района</p>
+
+                    <div class="row">
+                        {% for category in categories %}
+                        <div class="col-md-6 mb-3">
+                            <a href="{% url 'institutions_category' category.slug %}" class="text-decoration-none">
+                                <div class="card institution-category-card h-100">
+                                    <div class="card-body">
+                                        <h5 class="card-title mb-2">{{ category.name }}</h5>
+                                        <p class="card-text text-muted small">
+                                            {{ category.institutions.count }} учреждений
+                                        </p>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                        {% empty %}
+                        <div class="col-12">
+                            <div class="alert alert-info">Список категорий пока пуст</div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .list-group-item-action:hover {
+        background-color: #eef2fa;
+    }
+    .list-group-item-action.active {
+        background-color: #eef2fa !important;
+        border-color: #dee2e6 !important;
+        color: #1e3a5f !important;
+    }
+    .institution-category-card {
+        transition: all 0.2s;
+        border: 1px solid #dee2e6;
+        border-radius: 12px;
+    }
+    .institution-category-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        border-color: #1e3a5f;
+    }
+</style>
+{% endblock %}

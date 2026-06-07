@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+
+{% block title %}Избранные новости{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h1 class="mb-0" style="font-weight: 600; color: #1e2a3a;">
+                    <i class="bi bi-star-fill text-warning me-2"></i> Мои избранные новости
+                </h1>
+                <a href="{% url 'news_list' %}" class="btn btn-outline-primary">
+                    <i class="bi bi-arrow-left me-1"></i> Все новости
+                </a>
+            </div>
+
+            {% if page_obj.object_list %}
+                {% for fav in page_obj.object_list %}
+                <div class="card mb-4" style="border: 1px solid #dee2e6; border-radius: 12px;">
+                    <div class="card-body" style="padding: 24px;">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <h3 style="font-weight: 600; color: #1e2a3a; margin-bottom: 12px; flex: 1;">
+                                {{ fav.news.title }}
+                            </h3>
+                            <a href="{% url 'remove_from_favorites' fav.news.id %}" class="btn btn-sm btn-outline-danger ms-3" title="Удалить из избранного">
+                                <i class="bi bi-trash"></i> Удалить
+                            </a>
+                        </div>
+                        <p style="color: #5a6874; margin-bottom: 16px; font-size: 0.9rem;">
+                            <i class="bi bi-calendar3 me-1"></i> {{ fav.news.pub_date|date:"d.m.Y H:i" }}
+                            {% if fav.news.category %}
+                            <span style="margin-left: 16px;"><i class="bi bi-tag me-1"></i> {{ fav.news.category.name }}</span>
+                            {% endif %}
+                        </p>
+                        <p style="color: #1e2a3a; line-height: 1.5; margin-bottom: 20px;">
+                            {{ fav.news.content|truncatechars:200 }}
+                        </p>
+                        <a href="{% url 'news_detail' fav.news.id %}" class="btn btn-primary" style="background: #1e3a5f; color: white; padding: 8px 20px; border-radius: 8px; text-decoration: none;">
+                            <i class="bi bi-arrow-right me-1"></i> Читать полностью
+                        </a>
+                        <small class="text-muted ms-3">Добавлено: {{ fav.added_at|date:"d.m.Y H:i" }}</small>
+                    </div>
+                </div>
+                {% endfor %}
+
+                <!-- ПАГИНАЦИЯ -->
+                {% if page_obj.has_other_pages %}
+                <nav class="mt-4">
+                    <ul class="pagination justify-content-center">
+                        {% if page_obj.has_previous %}
+                        <li class="page-item">
+                            <a class="page-link" href="?page={{ page_obj.previous_page_number }}">← Назад</a>
+                        </li>
+                        {% endif %}
+
+                        {% for num in page_obj.paginator.page_range %}
+                            {% if page_obj.number == num %}
+                            <li class="page-item active"><span class="page-link">{{ num }}</span></li>
+                            {% elif num > page_obj.number|add:-3 and num < page_obj.number|add:3 %}
+                            <li class="page-item"><a class="page-link" href="?page={{ num }}">{{ num }}</a></li>
+                            {% endif %}
+                        {% endfor %}
+
+                        {% if page_obj.has_next %}
+                        <li class="page-item">
+                            <a class="page-link" href="?page={{ page_obj.next_page_number }}">Вперёд →</a>
+                        </li>
+                        {% endif %}
+                    </ul>
+                </nav>
+                {% endif %}
+
+            {% else %}
+            <div class="alert alert-info text-center" style="background: #eef2fa; border-left: 4px solid #1e3a5f; padding: 16px; border-radius: 8px;">
+                <i class="bi bi-info-circle me-2"></i> У вас пока нет избранных новостей.
+                <a href="{% url 'news_list' %}" class="alert-link">Перейти к новостям</a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<style>
+    .card { transition: none; }
+    .card:hover { box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); }
+    .btn { transition: none; cursor: pointer; }
+    .btn:hover { opacity: 0.9; }
+</style>
+{% endblock %}

@@ -1,0 +1,119 @@
+{% extends 'base.html' %}
+
+{% block title %}Регистрация{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow" style="border: 1px solid #dee2e6; border-radius: 12px;">
+            <div class="card-header" style="background: #1e3a5f; color: white; border-radius: 12px 12px 0 0;">
+                <h4 class="mb-0" style="font-weight: 600;"><i class="bi bi-person-plus me-2"></i> Регистрация</h4>
+            </div>
+            <div class="card-body" style="padding: 28px;">
+                {% if form.errors %}
+                <div class="alert alert-danger" style="border-left: 4px solid #c62828; background: #fde7e9; border-radius: 8px;">
+                    <strong style="color: #a51c1c;"><i class="bi bi-exclamation-triangle-fill me-2"></i> Ошибки в форме:</strong>
+                    <ul style="margin-top: 8px; margin-bottom: 0; color: #a51c1c;">
+                    {% for field, errors in form.errors.items %}
+                        {% for error in errors %}
+                        <li>{{ field }}: {{ error }}</li>
+                        {% endfor %}
+                    {% endfor %}
+                    </ul>
+                </div>
+                {% endif %}
+
+                <form method="post">
+                    {% csrf_token %}
+
+                    <style>
+                        /* Строгие стили для формы */
+                        form p {
+                            margin-bottom: 20px;
+                        }
+                        form label {
+                            display: block;
+                            margin-bottom: 6px;
+                            font-weight: 500;
+                            color: #1e2a3a;
+                            font-size: 0.9rem;
+                        }
+                        form input {
+                            width: 100%;
+                            padding: 10px 12px;
+                            border: 1px solid #cbd5e1;
+                            border-radius: 8px;
+                            font-size: 1rem;
+                            font-family: inherit;
+                            transition: none;
+                        }
+                        form input:focus {
+                            outline: none;
+                            border-color: #1e3a5f;
+                            box-shadow: 0 0 0 2px rgba(30, 58, 95, 0.1);
+                        }
+                        .helptext {
+                            display: block;
+                            font-size: 0.8rem;
+                            color: #5a6874;
+                            margin-top: 4px;
+                        }
+                        ul {
+                            padding-left: 20px;
+                            margin-top: 6px;
+                            font-size: 0.8rem;
+                            color: #5a6874;
+                        }
+                        .errorlist {
+                            color: #c62828;
+                            list-style: none;
+                            padding-left: 0;
+                            margin-bottom: 8px;
+                            font-size: 0.85rem;
+                        }
+                    </style>
+
+                    {{ form.as_p }}
+
+                    <div class="d-grid gap-3 mt-4">
+                        <button type="submit" class="btn" style="background: #1e3a5f; color: white; padding: 12px; border-radius: 8px; font-weight: 500; border: none;">
+                            <i class="bi bi-person-plus me-2"></i> Зарегистрироваться
+                        </button>
+                        <a href="{% url 'login' %}" class="btn" style="background: transparent; color: #1e3a5f; padding: 12px; border-radius: 8px; font-weight: 500; text-decoration: none; border: 1px solid #1e3a5f; text-align: center;">
+                            <i class="bi bi-box-arrow-in-right me-2"></i> Уже есть аккаунт? Войти
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .card {
+        border: 1px solid #dee2e6;
+        border-radius: 12px;
+    }
+
+    .card-header {
+        background: #1e3a5f;
+        color: white;
+        border-radius: 12px 12px 0 0;
+        padding: 20px 28px;
+    }
+
+    .alert {
+        border: none;
+        border-radius: 8px;
+    }
+
+    .btn {
+        transition: none;
+        cursor: pointer;
+    }
+
+    .btn:hover {
+        opacity: 0.9;
+    }
+</style>
+{% endblock %}

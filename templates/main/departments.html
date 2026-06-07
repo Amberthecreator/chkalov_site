@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+
+{% block title %}Структура администрации{% endblock %}
+
+{% block content %}
+<style>
+    .card {
+        border: 1px solid #dee2e6;
+        border-radius: 12px;
+        transition: box-shadow 0.2s;
+    }
+    .card:hover {
+        box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+    }
+    .avatar-icon {
+        width: 70px;
+        height: 70px;
+        background: #1e3a5f;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 16px;
+    }
+    .avatar-icon i {
+        font-size: 2rem;
+        color: white;
+    }
+</style>
+
+<h1 class="mb-4" style="font-weight: 600; color: #1e2a3a;"><i class="bi bi-diagram-3 me-2"></i> Структура администрации</h1>
+
+<div class="card mb-4">
+    <div class="card-header" style="background: #1e3a5f; color: white; border-radius: 12px 12px 0 0;">
+        <h5 class="mb-0"><i class="bi bi-building me-2"></i> Руководство администрации</h5>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-4 text-center mb-3">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <div class="avatar-icon"><i class="bi bi-person-badge"></i></div>
+                        <h5 class="mt-3">Глава администрации</h5>
+                        <p><strong>Иванов Иван Иванович</strong></p>
+                        <p class="text-muted small"><i class="bi bi-telephone me-1"></i> Телефон: 222-00-01</p>
+                        <p class="text-muted small"><i class="bi bi-envelope me-1"></i> Email: ivanov@chkalov.ru</p>
+                        <p class="text-muted small"><i class="bi bi-door-closed me-1"></i> Кабинет: 101</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 text-center mb-3">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <div class="avatar-icon" style="background: #2e6b32;"><i class="bi bi-person-badge"></i></div>
+                        <h5 class="mt-3">Заместитель главы</h5>
+                        <p><strong>Петрова Анна Сергеевна</strong></p>
+                        <p class="text-muted small"><i class="bi bi-telephone me-1"></i> Телефон: 222-00-02</p>
+                        <p class="text-muted small"><i class="bi bi-envelope me-1"></i> Email: petrova@chkalov.ru</p>
+                        <p class="text-muted small"><i class="bi bi-door-closed me-1"></i> Кабинет: 102</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 text-center mb-3">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <div class="avatar-icon"><i class="bi bi-person-badge"></i></div>
+                        <h5 class="mt-3">Управляющий делами</h5>
+                        <p><strong>Сидоров Василий Васильевич</strong></p>
+                        <p class="text-muted small"><i class="bi bi-telephone me-1"></i> Телефон: 222-00-03</p>
+                        <p class="text-muted small"><i class="bi bi-envelope me-1"></i> Email: sidorov@chkalov.ru</p>
+                        <p class="text-muted small"><i class="bi bi-door-closed me-1"></i> Кабинет: 103</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header" style="background: #2e6b32; color: white; border-radius: 12px 12px 0 0;">
+        <h5 class="mb-0"><i class="bi bi-diagram-3 me-2"></i> Структурные подразделения</h5>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            {% for dept in departments %}
+            <div class="col-md-6 mb-3">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h6><i class="bi bi-building me-2"></i> {{ dept.name }}</h6>
+                        <p><strong>Руководитель:</strong> {{ dept.head }}</p>
+                        <p><strong>Телефон:</strong> {{ dept.phone }}</p>
+                        <p><strong>Режим работы:</strong> Пн-Чт 9:00-18:00, Пт 9:00-17:00</p>
+                        <a href="#" class="btn btn-sm btn-outline-success">
+                            <i class="bi bi-info-circle me-1"></i> Подробнее
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

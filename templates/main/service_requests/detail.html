@@ -1,0 +1,444 @@
+{% extends 'main/service_requests/base.html' %}
+
+{% block service_request_title %}Заявка #{{ service_request.id }}{% endblock %}
+
+{% block service_request_heading %}
+<i class="bi bi-card-checklist text-primary me-2"></i> Заявка #{{ service_request.id }}
+{% endblock %}
+
+{% block service_request_subtitle %}
+{% if service_request.user == request.user %}Ваша заявка на услугу администрации{% else %}Заявка пользователя{% endif %}
+{% endblock %}
+
+{% block breadcrumb %}
+<li class="breadcrumb-item">
+    <a href="{% url 'service_request_list' %}" style="text-decoration: none; color: #1e3a5f;">Мои заявки</a>
+</li>
+<li class="breadcrumb-item active" style="color: #5a6874;">Заявка #{{ service_request.id }}</li>
+{% endblock %}
+
+{% block service_request_actions %}
+<div style="display: flex; gap: 8px;">
+    <a href="{% url 'service_request_list' %}" class="btn btn-outline-secondary" style="background: transparent; color: #1e3a5f; border: 1px solid #1e3a5f; padding: 6px 16px; border-radius: 6px; text-decoration: none;">
+        <i class="bi bi-arrow-left me-1"></i> Назад
+    </a>
+    {% if can_edit %}
+    <a href="{% url 'service_request_update' service_request.pk %}" class="btn btn-primary" style="background: #1e3a5f; color: white; padding: 6px 16px; border-radius: 6px; text-decoration: none;">
+        <i class="bi bi-pencil me-1"></i> Редактировать
+    </a>
+    {% endif %}
+    {% if can_delete %}
+    <button type="button" class="btn btn-danger" style="background: #a51c1c; color: white; padding: 6px 16px; border-radius: 6px; border: none; cursor: pointer;" data-bs-toggle="modal" data-bs-target="#deleteModal">
+        <i class="bi bi-trash me-1"></i> Удалить
+    </button>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block service_request_content %}
+<div class="row">
+    <!-- Основная информация -->
+    <div class="col-xl-8">
+        <!-- Карточка статуса -->
+        <div class="card border-0 shadow-sm mb-4" style="border-radius: 12px;">
+            <div class="card-header" style="background: #1e3a5f; color: white; border-radius: 12px 12px 0 0; padding: 16px 20px;">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h5 class="mb-0" style="font-weight: 600;"><i class="bi bi-info-circle me-2"></i> Общая информация</h5>
+                        <small style="opacity: 0.8;">Заявка создана {{ service_request.created_at|date:"d.m.Y" }}</small>
+                    </div>
+                    <div>
+                        {% with status=service_request.status %}
+                            {% if status == 'pending' %}
+                            <span class="badge" style="background: #e6a017; color: #1e2a3a; padding: 6px 16px; border-radius: 20px; font-size: 0.85rem;">
+                                <i class="bi bi-hourglass-split me-1"></i> В обработке
+                            </span>
+                            {% elif status == 'in_progress' %}
+                            <span class="badge" style="background: #1e3a5f; color: white; padding: 6px 16px; border-radius: 20px; font-size: 0.85rem;">
+                                <i class="bi bi-gear me-1"></i> В работе
+                            </span>
+                            {% elif status == 'completed' %}
+                            <span class="badge" style="background: #2e6b32; color: white; padding: 6px 16px; border-radius: 20px; font-size: 0.85rem;">
+                                <i class="bi bi-check-circle me-1"></i> Выполнено
+                            </span>
+                            {% elif status == 'rejected' %}
+                            <span class="badge" style="background: #a51c1c; color: white; padding: 6px 16px; border-radius: 20px; font-size: 0.85rem;">
+                                <i class="bi bi-x-circle me-1"></i> Отклонено
+                            </span>
+                            {% endif %}
+                        {% endwith %}
+                    </div>
+                </div>
+            </div>
+            <div class="card-body" style="padding: 24px;">
+                <div class="row">
+                    <!-- Левая колонка -->
+                    <div class="col-md-6">
+                        <div style="margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid #dee2e6;">
+                            <label style="color: #5a6874; font-size: 0.8rem; display: block; margin-bottom: 4px;"><i class="bi bi-tag me-1"></i> Категория услуги</label>
+                            <div>
+                                <div>
+                                    <strong style="font-size: 1.1rem;">{{ service_request.get_service_category_display }}</strong>
+                                    <div style="color: #5a6874; font-size: 0.85rem;">{{ service_request.get_subtype_display }}</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div style="margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid #dee2e6;">
+                            <label style="color: #5a6874; font-size: 0.8rem; display: block; margin-bottom: 4px;"><i class="bi bi-person me-1"></i> Заявитель</label>
+                            <div style="font-size: 1rem;">{{ service_request.full_name }}</div>
+                        </div>
+
+                        <div style="margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid #dee2e6;">
+                            <label style="color: #5a6874; font-size: 0.8rem; display: block; margin-bottom: 4px;"><i class="bi bi-geo-alt me-1"></i> Адрес</label>
+                            <div>{{ service_request.address }}</div>
+                        </div>
+                    </div>
+
+                    <!-- Правая колонка -->
+                    <div class="col-md-6">
+                        <div style="margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid #dee2e6;">
+                            <label style="color: #5a6874; font-size: 0.8rem; display: block; margin-bottom: 4px;"><i class="bi bi-telephone me-1"></i> Контакты</label>
+                            <div>
+                                <div><i class="bi bi-phone me-1"></i> {{ service_request.phone }}</div>
+                                {% if service_request.email %}
+                                <div style="margin-top: 4px;"><i class="bi bi-envelope me-1"></i> {{ service_request.email }}</div>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <div style="margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid #dee2e6;">
+                            <label style="color: #5a6874; font-size: 0.8rem; display: block; margin-bottom: 4px;"><i class="bi bi-calendar me-1"></i> Даты</label>
+                            <div class="row">
+                                <div class="col-6">
+                                    <small style="color: #8a9aaa;">Создана</small>
+                                    <div>{{ service_request.created_at|date:"d.m.Y H:i" }}</div>
+                                </div>
+                                <div class="col-6">
+                                    <small style="color: #8a9aaa;">Обновлена</small>
+                                    <div>{{ service_request.updated_at|date:"d.m.Y H:i" }}</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        {% if service_request.assigned_to %}
+                        <div style="margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid #dee2e6;">
+                            <label style="color: #5a6874; font-size: 0.8rem; display: block; margin-bottom: 4px;"><i class="bi bi-person-check me-1"></i> Исполнитель</label>
+                            <div>
+                                <div>{{ service_request.assigned_to.get_full_name|default:service_request.assigned_to.username }}</div>
+                                {% if service_request.assigned_to.email %}
+                                <div style="color: #5a6874; font-size: 0.8rem;">{{ service_request.assigned_to.email }}</div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Детали заявки -->
+        <div class="card border-0 shadow-sm mb-4" style="border-radius: 12px;">
+            <div class="card-header" style="background: #f5f7fa; padding: 12px 20px; border-bottom: 1px solid #dee2e6;">
+                <h5 class="mb-0" style="font-weight: 600;"><i class="bi bi-card-text text-primary me-2"></i> Детали запроса</h5>
+            </div>
+            <div class="card-body" style="padding: 24px;">
+                <div style="padding: 20px; background: #f5f7fa; border-left: 4px solid #1e3a5f; border-radius: 8px; margin-bottom: 24px;">
+                    <h6 style="color: #5a6874; margin-bottom: 12px;"><i class="bi bi-chat-left-text me-2"></i> Описание проблемы или запроса</h6>
+                    <div>{{ service_request.description|linebreaks }}</div>
+                </div>
+
+                <!-- Дополнительные поля в зависимости от категории -->
+                {% if service_request.service_category == 'certificates' and service_request.certificate_purpose %}
+                <div style="padding: 20px; background: #f5f7fa; border-radius: 8px; margin-bottom: 24px;">
+                    <h6 style="color: #5a6874; margin-bottom: 12px;"><i class="bi bi-bullseye me-2"></i> Цель получения справки</h6>
+                    <div>{{ service_request.certificate_purpose }}</div>
+                </div>
+                {% endif %}
+
+                {% if service_request.service_category == 'housing' and service_request.housing_square %}
+                <div style="margin-bottom: 24px;">
+                    <h6 style="color: #5a6874; margin-bottom: 12px;"><i class="bi bi-house-door me-2"></i> Жилищные данные</h6>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div style="padding: 16px; background: #f5f7fa; border-radius: 8px; text-align: center;">
+                                <div style="font-size: 1.5rem; font-weight: 600;">{{ service_request.housing_square }} м²</div>
+                                <small style="color: #5a6874;">Площадь жилья</small>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div style="padding: 16px; background: #f5f7fa; border-radius: 8px; text-align: center;">
+                                <div style="font-size: 1.5rem; font-weight: 600;">{{ service_request.family_members }}</div>
+                                <small style="color: #5a6874;">Членов семьи</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+
+                {% if service_request.service_category == 'land' and service_request.land_area %}
+                <div style="margin-bottom: 24px;">
+                    <h6 style="color: #5a6874; margin-bottom: 12px;"><i class="bi bi-tree me-2"></i> Земельные данные</h6>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div style="padding: 16px; background: #f5f7fa; border-radius: 8px; text-align: center;">
+                                <div style="font-size: 1.5rem; font-weight: 600;">{{ service_request.land_area }} соток</div>
+                                <small style="color: #5a6874;">Площадь участка</small>
+                            </div>
+                        </div>
+                        {% if service_request.cadastral_number %}
+                        <div class="col-md-6">
+                            <div style="padding: 16px; background: #f5f7fa; border-radius: 8px;">
+                                <div style="font-weight: 600;">{{ service_request.cadastral_number }}</div>
+                                <small style="color: #5a6874;">Кадастровый номер</small>
+                            </div>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endif %}
+
+                {% if service_request.service_category == 'social' and service_request.monthly_income %}
+                <div style="margin-bottom: 24px;">
+                    <h6 style="color: #5a6874; margin-bottom: 12px;"><i class="bi bi-cash-stack me-2"></i> Социальные данные</h6>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div style="padding: 16px; background: #f5f7fa; border-radius: 8px; text-align: center;">
+                                <div style="font-size: 1.5rem; font-weight: 600;">{{ service_request.monthly_income }} ₽</div>
+                                <small style="color: #5a6874;">Средний доход в месяц</small>
+                            </div>
+                        </div>
+                        {% if service_request.special_category %}
+                        <div class="col-md-6">
+                            <div style="padding: 16px; background: #f5f7fa; border-radius: 8px;">
+                                <div style="font-weight: 600;">{{ service_request.special_category }}</div>
+                                <small style="color: #5a6874;">Особая категория</small>
+                            </div>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endif %}
+
+                <!-- Прикрепленные документы -->
+                {% if service_request.document1 or service_request.document2 or service_request.document3 %}
+                <div>
+                    <h6 style="color: #5a6874; margin-bottom: 12px;"><i class="bi bi-paperclip me-2"></i> Прикрепленные документы</h6>
+                    <div class="row">
+                        {% if service_request.document1 %}
+                        <div class="col-md-4 mb-3">
+                            <div style="padding: 12px; border: 1px solid #dee2e6; border-radius: 8px; text-align: center;">
+                                <i class="bi bi-file-earmark-text fs-2 text-primary mb-2"></i>
+                                <div style="font-size: 0.8rem; margin-bottom: 8px;">{{ service_request.document1.name|cut:"service_documents/"|truncatechars:20 }}</div>
+                                <a href="{{ service_request.document1.url }}" class="btn btn-sm" style="background: #1e3a5f; color: white; padding: 4px 12px; border-radius: 6px; text-decoration: none;" target="_blank">
+                                    <i class="bi bi-download me-1"></i> Скачать
+                                </a>
+                            </div>
+                        </div>
+                        {% endif %}
+                        {% if service_request.document2 %}
+                        <div class="col-md-4 mb-3">
+                            <div style="padding: 12px; border: 1px solid #dee2e6; border-radius: 8px; text-align: center;">
+                                <i class="bi bi-file-earmark-text fs-2 text-primary mb-2"></i>
+                                <div style="font-size: 0.8rem; margin-bottom: 8px;">{{ service_request.document2.name|cut:"service_documents/"|truncatechars:20 }}</div>
+                                <a href="{{ service_request.document2.url }}" class="btn btn-sm" style="background: #1e3a5f; color: white; padding: 4px 12px; border-radius: 6px; text-decoration: none;" target="_blank">
+                                    <i class="bi bi-download me-1"></i> Скачать
+                                </a>
+                            </div>
+                        </div>
+                        {% endif %}
+                        {% if service_request.document3 %}
+                        <div class="col-md-4 mb-3">
+                            <div style="padding: 12px; border: 1px solid #dee2e6; border-radius: 8px; text-align: center;">
+                                <i class="bi bi-file-earmark-text fs-2 text-primary mb-2"></i>
+                                <div style="font-size: 0.8rem; margin-bottom: 8px;">{{ service_request.document3.name|cut:"service_documents/"|truncatechars:20 }}</div>
+                                <a href="{{ service_request.document3.url }}" class="btn btn-sm" style="background: #1e3a5f; color: white; padding: 4px 12px; border-radius: 6px; text-decoration: none;" target="_blank">
+                                    <i class="bi bi-download me-1"></i> Скачать
+                                </a>
+                            </div>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Примечания администратора -->
+        {% if is_staff and service_request.admin_notes %}
+        <div class="card border-0 shadow-sm" style="border-radius: 12px;">
+            <div class="card-header" style="background: #e6a017; color: #1e2a3a; border-radius: 12px 12px 0 0; padding: 12px 20px;">
+                <h5 class="mb-0" style="font-weight: 600;"><i class="bi bi-chat-left-dots me-2"></i> Примечания администратора</h5>
+            </div>
+            <div class="card-body" style="padding: 20px;">
+                <div class="admin-notes" style="padding: 12px; background: #f5f7fa; border-left: 4px solid #e6a017; border-radius: 6px;">
+                    {{ service_request.admin_notes|linebreaks }}
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Боковая панель -->
+    <div class="col-xl-4">
+        <!-- Действия -->
+        <div class="card border-0 shadow-sm mb-4" style="border-radius: 12px;">
+            <div class="card-header" style="background: #f5f7fa; padding: 12px 20px; border-bottom: 1px solid #dee2e6;">
+                <h6 class="mb-0" style="font-weight: 600;"><i class="bi bi-lightning-charge text-primary me-2"></i> Быстрые действия</h6>
+            </div>
+            <div class="card-body" style="padding: 20px;">
+                <div style="display: flex; flex-direction: column; gap: 10px;">
+                    <a href="{% url 'service_request_list' %}" class="btn btn-outline-secondary" style="background: transparent; color: #1e3a5f; border: 1px solid #1e3a5f; padding: 8px; border-radius: 8px; text-decoration: none; text-align: center;">
+                        <i class="bi bi-list me-1"></i> К списку заявок
+                    </a>
+                    <a href="{% url 'services' %}" class="btn btn-outline-primary" style="background: transparent; color: #1e3a5f; border: 1px solid #1e3a5f; padding: 8px; border-radius: 8px; text-decoration: none; text-align: center;">
+                        <i class="bi bi-plus-circle me-1"></i> Новая заявка
+                    </a>
+                    {% if can_edit %}
+                    <a href="{% url 'service_request_update' service_request.pk %}" class="btn btn-primary" style="background: #1e3a5f; color: white; padding: 8px; border-radius: 8px; text-decoration: none; text-align: center;">
+                        <i class="bi bi-pencil me-1"></i> Редактировать заявку
+                    </a>
+                    {% endif %}
+                    <a href="{% url 'home' %}" class="btn btn-outline-success" style="background: transparent; color: #2e6b32; border: 1px solid #2e6b32; padding: 8px; border-radius: 8px; text-decoration: none; text-align: center;">
+                        <i class="bi bi-house-door me-1"></i> На главную
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Информация для администратора -->
+        {% if is_staff %}
+        <div class="card border-0 shadow-sm mb-4" style="border-radius: 12px;">
+            <div class="card-header" style="background: #a51c1c; color: white; border-radius: 12px 12px 0 0; padding: 12px 20px;">
+                <h6 class="mb-0" style="font-weight: 600;"><i class="bi bi-shield-check me-2"></i> Панель администратора</h6>
+            </div>
+            <div class="card-body" style="padding: 20px;">
+                <div style="margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid #dee2e6;">
+                    <label style="color: #5a6874; font-size: 0.8rem; display: block; margin-bottom: 4px;">Создатель заявки</label>
+                    <div>
+                        <i class="bi bi-person-circle me-1"></i> {{ service_request.user.get_full_name|default:service_request.user.username }}
+                        <div style="color: #5a6874; font-size: 0.8rem;"><i class="bi bi-envelope me-1"></i> {{ service_request.user.email }}</div>
+                    </div>
+                </div>
+
+                <form method="post" action="{% url 'service_request_update' service_request.pk %}" style="margin-bottom: 16px;">
+                    {% csrf_token %}
+                    <div style="margin-bottom: 12px;">
+                        <label style="color: #5a6874; font-size: 0.8rem; display: block; margin-bottom: 4px;">Изменить статус</label>
+                        <select name="status" style="width: 100%; padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px;">
+                            {% for value, label in service_request.STATUS_CHOICES %}
+                            <option value="{{ value }}" {% if service_request.status == value %}selected{% endif %}>
+                                {{ label }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <button type="submit" class="btn" style="background: #1e3a5f; color: white; padding: 8px; border-radius: 6px; width: 100%; border: none;">
+                        <i class="bi bi-check-circle me-1"></i> Обновить статус
+                    </button>
+                </form>
+
+                <hr style="margin: 16px 0; border-color: #dee2e6;">
+
+                <div style="display: flex; flex-direction: column; gap: 10px;">
+                    {% if service_request.is_archived %}
+                    <a href="#" class="btn" style="background: transparent; color: #e6a017; border: 1px solid #e6a017; padding: 8px; border-radius: 6px; text-decoration: none; text-align: center;">
+                        <i class="bi bi-archive me-1"></i> Извлечь из архива
+                    </a>
+                    {% else %}
+                    <a href="#" class="btn" style="background: transparent; color: #e6a017; border: 1px solid #e6a017; padding: 8px; border-radius: 6px; text-decoration: none; text-align: center;">
+                        <i class="bi bi-archive me-1"></i> Архивировать
+                    </a>
+                    {% endif %}
+
+                    {% if can_delete %}
+                    <button type="button" class="btn" style="background: transparent; color: #a51c1c; border: 1px solid #a51c1c; padding: 8px; border-radius: 6px;" data-bs-toggle="modal" data-bs-target="#deleteModal">
+                        <i class="bi bi-trash me-1"></i> Удалить заявку
+                    </button>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Информация -->
+        <div class="card border-0 shadow-sm" style="border-radius: 12px;">
+            <div class="card-header" style="background: #f5f7fa; padding: 12px 20px; border-bottom: 1px solid #dee2e6;">
+                <h6 class="mb-0" style="font-weight: 600;"><i class="bi bi-clock-history text-primary me-2"></i> Информация</h6>
+            </div>
+            <div class="card-body" style="padding: 20px;">
+                <div style="margin-bottom: 12px;">
+                    <div style="font-weight: 600; margin-bottom: 4px;">Заявка создана</div>
+                    <div style="color: #5a6874; font-size: 0.85rem;">{{ service_request.created_at|date:"d.m.Y H:i" }}</div>
+                </div>
+                <div>
+                    <div style="font-weight: 600; margin-bottom: 4px;">Последнее обновление</div>
+                    <div style="color: #5a6874; font-size: 0.85rem;">{{ service_request.updated_at|date:"d.m.Y H:i" }}</div>
+                    <div style="color: #5a6874; font-size: 0.85rem;">Статус: {{ service_request.get_status_display }}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Модальное окно удаления -->
+{% if can_delete %}
+<div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content" style="border-radius: 12px;">
+            <div class="modal-header" style="background: #a51c1c; color: white; border-radius: 12px 12px 0 0; padding: 16px 20px;">
+                <h5 class="modal-title" id="deleteModalLabel" style="font-weight: 600;">
+                    <i class="bi bi-exclamation-triangle me-2"></i> Подтверждение удаления
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body" style="padding: 20px;">
+                <p>Вы уверены, что хотите удалить заявку <strong>#{{ service_request.id }}</strong>?</p>
+                <div class="alert alert-warning" style="background: #fff4e5; border-left: 4px solid #e6a017; padding: 12px; border-radius: 6px;">
+                    <i class="bi bi-exclamation-circle me-2"></i>
+                    Это действие нельзя отменить. Все данные заявки будут удалены безвозвратно.
+                </div>
+            </div>
+            <div class="modal-footer" style="padding: 16px 20px; border-top: 1px solid #dee2e6;">
+                <button type="button" class="btn" style="background: transparent; color: #1e3a5f; border: 1px solid #1e3a5f; padding: 6px 16px; border-radius: 6px;" data-bs-dismiss="modal">Отмена</button>
+                <form method="post" action="{% url 'service_request_delete' service_request.pk %}">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger" style="background: #a51c1c; color: white; padding: 6px 16px; border-radius: 6px; border: none;">
+                        <i class="bi bi-trash me-1"></i> Удалить
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<style>
+    .card {
+        transition: none;
+    }
+
+    .btn {
+        transition: none;
+        cursor: pointer;
+    }
+
+    .btn:hover {
+        opacity: 0.9;
+    }
+
+    select, input, textarea {
+        transition: none;
+    }
+
+    select:focus, input:focus, textarea:focus {
+        outline: none;
+        border-color: #1e3a5f;
+        box-shadow: 0 0 0 2px rgba(30, 58, 95, 0.1);
+    }
+
+    .admin-notes {
+        white-space: pre-wrap;
+    }
+</style>
+{% endblock %}

@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ period.title }} - История Чкаловского района{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <!-- Хлебные крошки -->
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/">Главная</a></li>
+            <li class="breadcrumb-item"><a href="{% url 'about_region' %}">О районе</a></li>
+            <li class="breadcrumb-item"><a href="{% url 'about_history' %}">История района</a></li>
+            <li class="breadcrumb-item active" aria-current="page">{{ period.title }}</li>
+        </ol>
+    </nav>
+
+    <div class="row">
+        <!-- Боковое меню -->
+        <div class="col-md-3 mb-4">
+            <div class="card" style="border: 1px solid #dee2e6; border-radius: 12px;">
+                <div class="card-header" style="background: #1e3a5f; color: white; border-radius: 12px 12px 0 0;">
+                    <h5 class="mb-0">О районе</h5>
+                </div>
+                <div class="list-group list-group-flush">
+                    <a href="{% url 'about_region' %}" class="list-group-item list-group-item-action">
+                        <i class="bi bi-info-circle me-2"></i> Общая информация
+                    </a>
+                    <a href="{% url 'about_history' %}" class="list-group-item list-group-item-action">
+                        <i class="bi bi-clock-history me-2"></i> История района
+                    </a>
+                    <a href="{% url 'about_institutions' %}" class="list-group-item list-group-item-action">
+                        <i class="bi bi-building me-2"></i> Учреждения района
+                    </a>
+                    <a href="{% url 'about_cooperation' %}" class="list-group-item list-group-item-action">
+                        <i class="bi bi-handshake me-2"></i> Сотрудничество
+                    </a>
+                    <a href="{% url 'about_deputies' %}" class="list-group-item list-group-item-action">
+                        <i class="bi bi-people me-2"></i> Депутаты района
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Основное содержание -->
+        <div class="col-md-9">
+            <div class="card" style="border: 1px solid #dee2e6; border-radius: 12px;">
+                <div class="card-body" style="padding: 30px;">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h1 style="font-weight: 600; color: #1e2a3a; margin-bottom: 0;">
+                            <i class="bi bi-calendar-event text-primary me-2"></i> {{ period.title }}
+                        </h1>
+                        <a href="{% url 'about_history' %}" class="btn btn-outline-primary btn-sm">
+                            <i class="bi bi-arrow-left me-1"></i> Ко всей истории
+                        </a>
+                    </div>
+                    <p class="text-muted mb-4">{{ period.subtitle }}</p>
+
+                    <div class="history-content">
+                        {{ period.data|safe }}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .list-group-item-action:hover {
+        background-color: #eef2fa;
+    }
+    .history-content {
+        line-height: 1.6;
+    }
+    .history-content ul {
+        margin-bottom: 15px;
+    }
+    .history-content li {
+        margin-bottom: 5px;
+    }
+    .history-content strong {
+        color: #1e3a5f;
+        font-size: 1.1rem;
+        display: inline-block;
+        margin-top: 10px;
+    }
+</style>
+{% endblock %}

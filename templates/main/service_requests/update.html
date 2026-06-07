@@ -1,0 +1,527 @@
+{% extends 'main/service_requests/base.html' %}
+{% load crispy_forms_tags %}
+
+{% block service_request_title %}
+{% if is_staff %}Редактирование заявки #{{ service_request.id }}{% else %}Моя заявка #{{ service_request.id }}{% endif %}
+{% endblock %}
+
+{% block service_request_heading %}
+<i class="bi bi-pencil-square text-primary me-2"></i>
+{% if is_staff %}Редактирование заявки #{{ service_request.id }}{% else %}Моя заявка #{{ service_request.id }}{% endif %}
+{% endblock %}
+
+{% block service_request_subtitle %}
+{% if is_staff %}Редактирование заявки пользователя{% else %}Редактирование вашей заявки{% endif %}
+{% endblock %}
+
+{% block breadcrumb %}
+<li class="breadcrumb-item">
+    <a href="{% url 'service_request_list' %}" class="text-decoration-none">Мои заявки</a>
+</li>
+<li class="breadcrumb-item">
+    <a href="{% url 'service_request_detail' service_request.pk %}" class="text-decoration-none">Заявка #{{ service_request.id }}</a>
+</li>
+<li class="breadcrumb-item active">Редактирование</li>
+{% endblock %}
+
+{% block service_request_content %}
+<div class="row justify-content-center">
+    <div class="col-lg-10">
+        <!-- Информационная карточка -->
+        <div class="card mb-4 border-info" style="border-color: #1e3a5f;">
+            <div class="card-header" style="background: #1e3a5f; color: white;">
+                <h5 class="mb-0">
+                    <i class="bi bi-info-circle me-2"></i> Информация о заявке
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <p><strong>Категория:</strong> {{ service_request.get_service_category_display }}</p>
+                        <p><strong>Тип услуги:</strong> {{ service_request.get_subtype_display }}</p>
+                        <p><strong>Статус:</strong>
+                            {% if service_request.status == 'pending' %}
+                            <span class="badge bg-warning" style="background: #e6a017; color: #1e2a3a;">В обработке</span>
+                            {% elif service_request.status == 'in_progress' %}
+                            <span class="badge bg-primary" style="background: #1e3a5f; color: white;">В работе</span>
+                            {% elif service_request.status == 'completed' %}
+                            <span class="badge bg-success" style="background: #2e6b32; color: white;">Выполнено</span>
+                            {% elif service_request.status == 'rejected' %}
+                            <span class="badge bg-danger" style="background: #a51c1c; color: white;">Отклонено</span>
+                            {% endif %}
+                        </p>
+                    </div>
+                    <div class="col-md-6">
+                        <p><strong>Создана:</strong> {{ service_request.created_at|date:"d.m.Y H:i" }}</p>
+                        <p><strong>Обновлена:</strong> {{ service_request.updated_at|date:"d.m.Y H:i" }}</p>
+                        <p><strong>Заявитель:</strong> {{ service_request.full_name }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Форма редактирования -->
+        <div class="card shadow" style="border: 1px solid #dee2e6; border-radius: 12px;">
+            <div class="card-header" style="background: #f5f7fa; border-bottom: 1px solid #dee2e6;">
+                <h5 class="mb-0">
+                    <i class="bi bi-pencil-square text-primary me-2"></i> Форма редактирования
+                </h5>
+            </div>
+            <div class="card-body">
+                <form method="post" enctype="multipart/form-data" novalidate>
+                    {% csrf_token %}
+
+                    <!-- Без crispy для отладки -->
+                    {% if form.errors %}
+                    <div class="alert alert-danger" style="background: #fde7e9; border-left: 4px solid #a51c1c; border-radius: 8px;">
+                        <strong><i class="bi bi-exclamation-triangle-fill me-2"></i> Ошибки в форме:</strong>
+                        <ul>
+                        {% for field, errors in form.errors.items %}
+                            {% for error in errors %}
+                            <li>{{ field }}: {{ error }}</li>
+                            {% endfor %}
+                        {% endfor %}
+                        </ul>
+                    </div>
+                    {% endif %}
+
+                    {% if is_staff %}
+                    <!-- Форма для администратора -->
+                    <div class="section mb-4" style="background: #f5f7fa; padding: 20px; border-left: 4px solid #1e3a5f; border-radius: 8px;">
+                        <h5 class="border-bottom pb-2 mb-3"><i class="bi bi-person-badge me-2"></i> Основная информация</h5>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="id_full_name" class="form-label">ФИО заявителя*</label>
+                                <input type="text" name="full_name" value="{{ form.full_name.value|default:'' }}"
+                                       class="form-control" id="id_full_name" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="id_phone" class="form-label">Телефон*</label>
+                                <input type="text" name="phone" value="{{ form.phone.value|default:'' }}"
+                                       class="form-control" id="id_phone" required>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="id_email" class="form-label">Email</label>
+                                <input type="email" name="email" value="{{ form.email.value|default:'' }}"
+                                       class="form-control" id="id_email">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="id_address" class="form-label">Адрес*</label>
+                                <input type="text" name="address" value="{{ form.address.value|default:'' }}"
+                                       class="form-control" id="id_address" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="section mb-4" style="background: #f5f7fa; padding: 20px; border-left: 4px solid #1e3a5f; border-radius: 8px;">
+                        <h5 class="border-bottom pb-2 mb-3"><i class="bi bi-gear me-2"></i> Информация об услуге</h5>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="id_service_category" class="form-label">Категория услуги*</label>
+                                <select name="service_category" class="form-select" id="id_service_category" required>
+                                    {% for value, label in form.fields.service_category.choices %}
+                                    <option value="{{ value }}"
+                                            {% if form.service_category.value == value %}selected{% endif %}>
+                                        {{ label }}
+                                    </option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                {% if form.service_subtype %}
+                                <label for="id_service_subtype" class="form-label">Тип услуги*</label>
+                                <select name="service_subtype" class="form-select" id="id_service_subtype">
+                                    {% for value, label in form.fields.service_subtype.choices %}
+                                    <option value="{{ value }}"
+                                            {% if form.service_subtype.value == value %}selected{% endif %}>
+                                        {{ label }}
+                                    </option>
+                                    {% endfor %}
+                                </select>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="id_description" class="form-label">Описание*</label>
+                            <textarea name="description" class="form-control" id="id_description"
+                                      rows="4" required>{{ form.description.value|default:'' }}</textarea>
+                        </div>
+
+                        <!-- Дополнительные поля по категориям -->
+                        {% if form.certificate_purpose %}
+                        <div class="mb-3">
+                            <label for="id_certificate_purpose" class="form-label">Цель получения справки*</label>
+                            <textarea name="certificate_purpose" class="form-control" id="id_certificate_purpose"
+                                      rows="3">{{ form.certificate_purpose.value|default:'' }}</textarea>
+                        </div>
+                        {% endif %}
+
+                        {% if form.housing_square %}
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="id_housing_square" class="form-label">Площадь жилья (кв.м)*</label>
+                                <input type="number" step="0.01" name="housing_square"
+                                       value="{{ form.housing_square.value|default:'' }}"
+                                       class="form-control" id="id_housing_square">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="id_family_members" class="form-label">Количество членов семьи*</label>
+                                <input type="number" name="family_members"
+                                       value="{{ form.family_members.value|default:'' }}"
+                                       class="form-control" id="id_family_members">
+                            </div>
+                        </div>
+                        {% endif %}
+
+                        {% if form.land_area %}
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="id_land_area" class="form-label">Площадь участка (соток)*</label>
+                                <input type="number" step="0.01" name="land_area"
+                                       value="{{ form.land_area.value|default:'' }}"
+                                       class="form-control" id="id_land_area">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="id_cadastral_number" class="form-label">Кадастровый номер</label>
+                                <input type="text" name="cadastral_number"
+                                       value="{{ form.cadastral_number.value|default:'' }}"
+                                       class="form-control" id="id_cadastral_number">
+                            </div>
+                        </div>
+                        {% endif %}
+
+                        {% if form.monthly_income %}
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="id_monthly_income" class="form-label">Среднемесячный доход семьи (руб.)*</label>
+                                <input type="number" step="0.01" name="monthly_income"
+                                       value="{{ form.monthly_income.value|default:'' }}"
+                                       class="form-control" id="id_monthly_income">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="id_special_category" class="form-label">Особая категория*</label>
+                                <input type="text" name="special_category"
+                                       value="{{ form.special_category.value|default:'' }}"
+                                       class="form-control" id="id_special_category">
+                            </div>
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="section mb-4" style="background: #f5f7fa; padding: 20px; border-left: 4px solid #1e3a5f; border-radius: 8px;">
+                        <h5 class="border-bottom pb-2 mb-3"><i class="bi bi-sliders2 me-2"></i> Управление заявкой</h5>
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <label for="id_status" class="form-label">Статус</label>
+                                <select name="status" class="form-select" id="id_status">
+                                    {% for value, label in form.fields.status.choices %}
+                                    <option value="{{ value }}"
+                                            {% if form.status.value == value %}selected{% endif %}>
+                                        {{ label }}
+                                    </option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                {% if form.assigned_to %}
+                                <label for="id_assigned_to" class="form-label">Исполнитель</label>
+                                <select name="assigned_to" class="form-select" id="id_assigned_to">
+                                    <option value="">Не назначен</option>
+                                    {% for user in form.fields.assigned_to.queryset %}
+                                    <option value="{{ user.id }}"
+                                            {% if form.assigned_to.value == user.id %}selected{% endif %}>
+                                        {{ user.get_full_name|default:user.username }}
+                                    </option>
+                                    {% endfor %}
+                                </select>
+                                {% endif %}
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <div class="form-check mt-4 pt-2">
+                                    <input type="checkbox" name="is_archived"
+                                           id="id_is_archived"
+                                           class="form-check-input"
+                                           {% if form.is_archived.value %}checked{% endif %}>
+                                    <label class="form-check-label" for="id_is_archived">
+                                        В архиве
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="id_admin_notes" class="form-label">Примечания администратора</label>
+                            <textarea name="admin_notes" class="form-control" id="id_admin_notes"
+                                      rows="3">{{ form.admin_notes.value|default:'' }}</textarea>
+                        </div>
+                    </div>
+
+                    <div class="section mb-4" style="background: #f5f7fa; padding: 20px; border-left: 4px solid #1e3a5f; border-radius: 8px;">
+                        <h5 class="border-bottom pb-2 mb-3"><i class="bi bi-paperclip me-2"></i> Документы</h5>
+                        <div class="alert alert-info" style="background: #eef2fa; border-left: 4px solid #1e3a5f; border-radius: 8px;">
+                            <i class="bi bi-info-circle me-2"></i>
+                            Текущие документы будут заменены новыми при загрузке.
+                        </div>
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <label for="id_document1" class="form-label">Документ 1</label>
+                                <input type="file" name="document1" class="form-control" id="id_document1">
+                                {% if service_request.document1 %}
+                                <small class="text-muted">Текущий: {{ service_request.document1.name|cut:"service_documents/" }}</small>
+                                {% endif %}
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label for="id_document2" class="form-label">Документ 2</label>
+                                <input type="file" name="document2" class="form-control" id="id_document2">
+                                {% if service_request.document2 %}
+                                <small class="text-muted">Текущий: {{ service_request.document2.name|cut:"service_documents/" }}</small>
+                                {% endif %}
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label for="id_document3" class="form-label">Документ 3</label>
+                                <input type="file" name="document3" class="form-control" id="id_document3">
+                                {% if service_request.document3 %}
+                                <small class="text-muted">Текущий: {{ service_request.document3.name|cut:"service_documents/" }}</small>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+
+                    {% else %}
+                    <!-- Форма для обычного пользователя -->
+                    <div class="section mb-4" style="background: #f5f7fa; padding: 20px; border-left: 4px solid #1e3a5f; border-radius: 8px;">
+                        <h5 class="border-bottom pb-2 mb-3"><i class="bi bi-person-badge me-2"></i> Личные данные</h5>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="id_full_name" class="form-label">ФИО заявителя*</label>
+                                <input type="text" name="full_name" value="{{ form.full_name.value|default:'' }}"
+                                       class="form-control" id="id_full_name" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="id_phone" class="form-label">Телефон*</label>
+                                <input type="text" name="phone" value="{{ form.phone.value|default:'' }}"
+                                       class="form-control" id="id_phone" required>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="id_email" class="form-label">Email</label>
+                                <input type="email" name="email" value="{{ form.email.value|default:'' }}"
+                                       class="form-control" id="id_email">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="id_address" class="form-label">Адрес*</label>
+                                <input type="text" name="address" value="{{ form.address.value|default:'' }}"
+                                       class="form-control" id="id_address" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="section mb-4" style="background: #f5f7fa; padding: 20px; border-left: 4px solid #1e3a5f; border-radius: 8px;">
+                        <h5 class="border-bottom pb-2 mb-3"><i class="bi bi-chat-text me-2"></i> Описание запроса</h5>
+                        <div class="mb-3">
+                            <label for="id_description" class="form-label">Описание*</label>
+                            <textarea name="description" class="form-control" id="id_description"
+                                      rows="4" required>{{ form.description.value|default:'' }}</textarea>
+                        </div>
+
+                        <!-- Дополнительные поля в зависимости от категории -->
+                        {% if service_request.service_category == 'certificates' and form.certificate_purpose %}
+                        <div class="mb-3">
+                            <label for="id_certificate_purpose" class="form-label">Цель получения справки*</label>
+                            <textarea name="certificate_purpose" class="form-control" id="id_certificate_purpose"
+                                      rows="3">{{ form.certificate_purpose.value|default:'' }}</textarea>
+                        </div>
+                        {% endif %}
+
+                        {% if service_request.service_category == 'housing' %}
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="id_housing_square" class="form-label">Площадь жилья (кв.м)*</label>
+                                <input type="number" step="0.01" name="housing_square"
+                                       value="{{ service_request.housing_square|default:'' }}"
+                                       class="form-control" id="id_housing_square">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="id_family_members" class="form-label">Количество членов семьи*</label>
+                                <input type="number" name="family_members"
+                                       value="{{ service_request.family_members|default:'' }}"
+                                       class="form-control" id="id_family_members">
+                            </div>
+                        </div>
+                        {% endif %}
+
+                        {% if service_request.service_category == 'land' %}
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="id_land_area" class="form-label">Площадь участка (соток)*</label>
+                                <input type="number" step="0.01" name="land_area"
+                                       value="{{ service_request.land_area|default:'' }}"
+                                       class="form-control" id="id_land_area">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="id_cadastral_number" class="form-label">Кадастровый номер</label>
+                                <input type="text" name="cadastral_number"
+                                       value="{{ service_request.cadastral_number|default:'' }}"
+                                       class="form-control" id="id_cadastral_number">
+                            </div>
+                        </div>
+                        {% endif %}
+
+                        {% if service_request.service_category == 'social' %}
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="id_monthly_income" class="form-label">Среднемесячный доход семьи (руб.)*</label>
+                                <input type="number" step="0.01" name="monthly_income"
+                                       value="{{ service_request.monthly_income|default:'' }}"
+                                       class="form-control" id="id_monthly_income">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="id_special_category" class="form-label">Особая категория*</label>
+                                <input type="text" name="special_category"
+                                       value="{{ service_request.special_category|default:'' }}"
+                                       class="form-control" id="id_special_category">
+                            </div>
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="section mb-4" style="background: #f5f7fa; padding: 20px; border-left: 4px solid #1e3a5f; border-radius: 8px;">
+                        <h5 class="border-bottom pb-2 mb-3"><i class="bi bi-paperclip me-2"></i> Документы</h5>
+                        <div class="alert alert-warning" style="background: #fff4e5; border-left: 4px solid #e6a017; border-radius: 8px;">
+                            <i class="bi bi-exclamation-triangle me-2"></i>
+                            Загрузите необходимые документы для обработки заявки.
+                        </div>
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <label for="id_document1" class="form-label">Документ 1</label>
+                                <input type="file" name="document1" class="form-control" id="id_document1">
+                                {% if service_request.document1 %}
+                                <small class="text-muted">Текущий: {{ service_request.document1.name|cut:"service_documents/" }}</small>
+                                {% endif %}
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label for="id_document2" class="form-label">Документ 2</label>
+                                <input type="file" name="document2" class="form-control" id="id_document2">
+                                {% if service_request.document2 %}
+                                <small class="text-muted">Текущий: {{ service_request.document2.name|cut:"service_documents/" }}</small>
+                                {% endif %}
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label for="id_document3" class="form-label">Документ 3</label>
+                                <input type="file" name="document3" class="form-control" id="id_document3">
+                                {% if service_request.document3 %}
+                                <small class="text-muted">Текущий: {{ service_request.document3.name|cut:"service_documents/" }}</small>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    <!-- Кнопки отправки -->
+                    <div class="d-flex justify-content-between align-items-center mt-4 pt-3 border-top">
+                        <div>
+                            <a href="{% url 'service_request_detail' service_request.pk %}" class="btn btn-outline-secondary">
+                                <i class="bi bi-arrow-left me-1"></i> Отмена
+                            </a>
+                        </div>
+                        <div class="d-grid gap-2 d-md-flex">
+                            <button type="reset" class="btn btn-outline-danger me-2">
+                                <i class="bi bi-eraser me-1"></i> Сбросить
+                            </button>
+                            <button type="submit" class="btn btn-primary" style="background: #1e3a5f; border: none;">
+                                <i class="bi bi-check-circle me-1"></i> Сохранить изменения
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Футер -->
+            <div class="card-footer" style="background: #f5f7fa; border-top: 1px solid #dee2e6;">
+                <div class="small text-muted">
+                    <i class="bi bi-info-circle me-1"></i>
+                    {% if is_staff %}
+                    Вы редактируете заявку как администратор. Изменения статуса уведомят пользователя.
+                    {% else %}
+                    Вы можете редактировать заявку только в статусах "В обработке" и "В работе".
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .section {
+        background: #f8f9fa;
+        padding: 20px;
+        border-radius: 10px;
+        border-left: 4px solid #1e3a5f;
+        margin-bottom: 20px;
+    }
+
+    .form-control:focus, .form-select:focus {
+        border-color: #1e3a5f;
+        box-shadow: 0 0 0 0.25rem rgba(30, 58, 95, 0.25);
+    }
+
+    .requiredField label::after {
+        content: " *";
+        color: #dc3545;
+    }
+
+    .alert {
+        border-radius: 8px;
+        border: none;
+    }
+
+    .card {
+        border-radius: 12px;
+        overflow: hidden;
+    }
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Проверка статуса для обычных пользователей
+        const status = "{{ service_request.status }}";
+        const isStaff = {{ is_staff|yesno:"true,false" }};
+
+        if (!isStaff && !['pending', 'in_progress'].includes(status)) {
+            const form = document.querySelector('form');
+            const inputs = form.querySelectorAll('input, textarea, select');
+            const buttons = form.querySelectorAll('button[type="submit"], button[type="reset"]');
+
+            // Делаем все поля readonly
+            inputs.forEach(input => {
+                input.setAttribute('readonly', true);
+                input.setAttribute('disabled', true);
+                input.classList.add('bg-light');
+            });
+
+            // Отключаем кнопки
+            buttons.forEach(button => {
+                button.setAttribute('disabled', true);
+                button.classList.add('disabled');
+            });
+
+            // Показываем сообщение
+            const alertDiv = document.createElement('div');
+            alertDiv.className = 'alert alert-warning';
+            alertDiv.innerHTML = `
+                <i class="bi bi-exclamation-triangle me-2"></i>
+                <strong>Внимание!</strong> Заявку можно редактировать только в статусах "В обработке" и "В работе".
+                Текущий статус: <span class="badge bg-secondary">${status === 'pending' ? 'В обработке' :
+                    status === 'in_progress' ? 'В работе' :
+                    status === 'completed' ? 'Выполнено' : 'Отклонено'}</span>
+            `;
+
+            form.insertBefore(alertDiv, form.firstChild);
+        }
+    });
+</script>
+{% endblock %}

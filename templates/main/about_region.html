@@ -1,0 +1,186 @@
+{% extends 'base.html' %}
+
+{% block title %}О районе - Чкаловский район{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <!-- Хлебные крошки -->
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/">Главная</a></li>
+            <li class="breadcrumb-item active" aria-current="page">О районе</li>
+        </ol>
+    </nav>
+
+    <div class="row">
+        <!-- Боковое меню -->
+        <div class="col-md-3 mb-4">
+            <div class="card" style="border: 1px solid #dee2e6; border-radius: 12px;">
+                <div class="card-header" style="background: #1e3a5f; color: white; border-radius: 12px 12px 0 0;">
+                    <h5 class="mb-0">О районе</h5>
+                </div>
+                <div class="list-group list-group-flush">
+                    <a href="{% url 'about_region' %}" class="list-group-item list-group-item-action active" style="background: #eef2fa; color: #1e3a5f; font-weight: 500;">
+                        <i class="bi bi-info-circle me-2"></i> Общая информация
+                    </a>
+                    <a href="{% url 'about_history' %}" class="list-group-item list-group-item-action">
+                        <i class="bi bi-clock-history me-2"></i> История района
+                    </a>
+                    <a href="{% url 'about_institutions' %}" class="list-group-item list-group-item-action">
+                        <i class="bi bi-building me-2"></i> Учреждения района
+                    </a>
+                    <a href="{% url 'about_cooperation' %}" class="list-group-item list-group-item-action">
+                        <i class="bi bi-handshake me-2"></i> Сотрудничество
+                    </a>
+                    <a href="{% url 'about_deputies' %}" class="list-group-item list-group-item-action">
+                        <i class="bi bi-people me-2"></i> Депутаты района
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Основное содержание -->
+        <div class="col-md-9">
+            <div class="card" style="border: 1px solid #dee2e6; border-radius: 12px;">
+                <div class="card-body" style="padding: 30px;">
+                    <h1 style="font-weight: 600; color: #1e2a3a; margin-bottom: 20px;">
+                        <i class="bi bi-info-circle text-primary me-2"></i> Чкаловский район
+                    </h1>
+
+                    <!-- Дата образования -->
+                    <div class="alert alert-light mb-4" style="background: #eef2fa; border-left: 4px solid #1e3a5f;">
+                        <i class="bi bi-calendar-event me-2"></i>
+                        <strong>Образован:</strong> июнь 1943 года (в результате разукрупнения Ленинского и Октябрьского районов)
+                    </div>
+
+                    <!-- Основные факты -->
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <div class="fact-card p-3 mb-3" style="background: #f5f7fa; border-radius: 10px;">
+                                <h6><i class="bi bi-geo-alt text-primary me-2"></i> Площадь</h6>
+                                <p class="mb-0 fs-4 fw-bold">40,2 тыс. га</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="fact-card p-3 mb-3" style="background: #f5f7fa; border-radius: 10px;">
+                                <h6><i class="bi bi-people text-primary me-2"></i> Население</h6>
+                                <p class="mb-0 fs-4 fw-bold">более 301 тыс. человек</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Географическое положение -->
+                    <div class="mb-4">
+                        <h4 style="font-weight: 600; color: #1e2a3a;">Географическое положение</h4>
+                        <p>Расположен в южной части города. На севере граница проходит по улице Щорса, на юго-востоке граничит с сосновым бором. Уктусские горы являются известным местом занятий лыжными видами спорта, проведения соревнований.</p>
+                    </div>
+
+                    <!-- Экономика -->
+                    <div class="mb-4">
+                        <h4 style="font-weight: 600; color: #1e2a3a;">Экономика района</h4>
+                        <p>По экономической структуре район формировался как типично индустриальный. На конец 90-х годов XX века на его долю приходилось более 32 процентов общегородского объема производства продукции, работ и услуг.</p>
+
+                        <h6 class="mt-3">Крупнейшие предприятия:</h6>
+                        <ul>
+                            <li>АО «Уралхиммаш»</li>
+                            <li>АО «Стройпластполимер»</li>
+                            <li>АО «Жировой комбинат»</li>
+                            <li>ПАО «Уральский завод резиновых технических изделий»</li>
+                            <li>АО «Завод керамических изделий»</li>
+                            <li>АО «Уралэластотехника»</li>
+                            <li>АО «144-й бронетанковый ремонтный завод»</li>
+                        </ul>
+                    </div>
+
+                    <!-- Образование -->
+                    <div class="mb-4">
+                        <h4 style="font-weight: 600; color: #1e2a3a;">Образование</h4>
+                        <ul>
+                            <li><strong>Вузы и НИИ:</strong> Институты экологии растений и животных УрО РАН, Институт резины и РТИ, Уральский НИИ дерматовенерологии и иммунопатологии, Свердловская селекционная станция садоводства, АО «СвердНИИхиммаш» и другие</li>
+                            <li><strong>Учреждения профессионального образования:</strong> 6 учреждений начального и среднего профессионального образования</li>
+                            <li><strong>Школы:</strong> 27 муниципальных общеобразовательных учреждений</li>
+                            <li><strong>Детские сады:</strong> 69 дошкольных образовательных учреждений</li>
+                            <li><strong>Дополнительное образование:</strong> Дворец детского и юношеского творчества «Химмашевец», Дом детского творчества «Радуга»</li>
+                            <li><strong>Детские лагеря:</strong> «Спутник» и «Заря»</li>
+                        </ul>
+                    </div>
+
+                    <!-- Культура -->
+                    <div class="mb-4">
+                        <h4 style="font-weight: 600; color: #1e2a3a;">Культура</h4>
+                        <p>7 муниципальных бюджетных учреждений культуры:</p>
+                        <ul>
+                            <li><strong>Школы искусств:</strong> 2 школы искусств, 1 музыкальная школа, 1 художественная школа</li>
+                            <li><strong>Учреждения культурно-досугового типа:</strong> КЦ «Елизаветинский», КЦ «Экран», ЦК «Горный Щит»</li>
+                            <li><strong>Библиотеки:</strong> 7 библиотек</li>
+                        </ul>
+                    </div>
+
+                    <!-- Здравоохранение -->
+                    <div class="mb-4">
+                        <h4 style="font-weight: 600; color: #1e2a3a;">Здравоохранение</h4>
+                        <ul>
+                            <li><strong>Больницы:</strong> ЦГКБ № 24, ЦГБ № 20, ДГБ № 8</li>
+                            <li><strong>Поликлиники:</strong> 10 поликлинических отделений</li>
+                            <li><strong>Женские консультации:</strong> 2</li>
+                            <li><strong>Отделения общей врачебной практики:</strong> 4</li>
+                            <li><strong>Травматологические пункты:</strong> 2</li>
+                        </ul>
+                    </div>
+
+                    <!-- Спорт -->
+                    <div class="mb-4">
+                        <h4 style="font-weight: 600; color: #1e2a3a;">Спорт</h4>
+                        <ul>
+                            <li>ФОК «Чкаловский»</li>
+                            <li>ФОК «Айс»</li>
+                            <li>Уральская теннисная академия</li>
+                            <li>Ледовая арена «Авто»</li>
+                            <li>Центр художественной и эстетической гимнастики</li>
+                            <li>Горнолыжный комплекс «Уктус»</li>
+                        </ul>
+                    </div>
+
+                    <!-- Торговля и услуги -->
+                    <div class="mb-4">
+                        <h4 style="font-weight: 600; color: #1e2a3a;">Торговля и услуги</h4>
+                        <ul>
+                            <li><strong>Предприятия торговли:</strong> 850</li>
+                            <li><strong>Предприятия общественного питания:</strong> 228</li>
+                            <li><strong>Предприятия бытового обслуживания:</strong> 794</li>
+                            <li><strong>Оптовые предприятия:</strong> 248</li>
+                        </ul>
+                    </div>
+
+                    <!-- Памятники истории -->
+                    <div class="mb-4">
+                        <h4 style="font-weight: 600; color: #1e2a3a;">Памятники истории</h4>
+                        <ul>
+                            <li>Здание бывшей конторы Нижнеисетского завода</li>
+                            <li>Храм Всемилостивейшего Спаса</li>
+                            <li>Здание Института экологии растений и животных на улице 8 Марта (где работал ученый-эколог академик С.С. Шварц)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .list-group-item-action:hover {
+        background-color: #eef2fa;
+    }
+    .list-group-item-action.active {
+        background-color: #eef2fa !important;
+        border-color: #dee2e6 !important;
+        color: #1e3a5f !important;
+    }
+    .fact-card {
+        transition: none;
+    }
+    .fact-card:hover {
+        background: #e9ecef;
+    }
+</style>
+{% endblock %}

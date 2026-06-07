@@ -1,0 +1,173 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}История района - Чкаловский район{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <!-- Хлебные крошки -->
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/">Главная</a></li>
+            <li class="breadcrumb-item"><a href="{% url 'about_region' %}">О районе</a></li>
+            <li class="breadcrumb-item active" aria-current="page">История района</li>
+        </ol>
+    </nav>
+
+    <div class="row">
+        <!-- Боковое меню -->
+        <div class="col-md-3 mb-4">
+            <div class="card" style="border: 1px solid #dee2e6; border-radius: 12px;">
+                <div class="card-header" style="background: #1e3a5f; color: white; border-radius: 12px 12px 0 0;">
+                    <h5 class="mb-0">О районе</h5>
+                </div>
+                <div class="list-group list-group-flush">
+                    <a href="{% url 'about_region' %}" class="list-group-item list-group-item-action">
+                        <i class="bi bi-info-circle me-2"></i> Общая информация
+                    </a>
+                    <a href="{% url 'about_history' %}" class="list-group-item list-group-item-action active" style="background: #eef2fa; color: #1e3a5f; font-weight: 500;">
+                        <i class="bi bi-clock-history me-2"></i> История района
+                    </a>
+                    <a href="{% url 'about_institutions' %}" class="list-group-item list-group-item-action">
+                        <i class="bi bi-building me-2"></i> Учреждения района
+                    </a>
+                    <a href="{% url 'about_cooperation' %}" class="list-group-item list-group-item-action">
+                        <i class="bi bi-handshake me-2"></i> Сотрудничество
+                    </a>
+                    <a href="{% url 'about_deputies' %}" class="list-group-item list-group-item-action">
+                        <i class="bi bi-people me-2"></i> Депутаты района
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Основное содержание -->
+        <div class="col-md-9">
+            <div class="card" style="border: 1px solid #dee2e6; border-radius: 12px;">
+                <div class="card-body" style="padding: 30px;">
+                    <h1 style="font-weight: 600; color: #1e2a3a; margin-bottom: 20px;">
+                        <i class="bi bi-clock-history text-primary me-2"></i> История Чкаловского района
+                    </h1>
+
+                    <!-- Текст с обтекаемыми фото -->
+                    <div class="history-text">
+                        <!-- Фото слева -->
+                        <div class="float-start me-3 mb-2" style="width: 250px;">
+                            <img src="{% static 'main/images/history-photo1.png' %}" alt="Уктусский завод" class="img-fluid rounded shadow-sm" style="width: 100%;" onerror="this.onerror=null; this.style.display='none'">
+                            <p class="text-muted small text-center mt-1">Уктусский завод, 1704 г.</p>
+                        </div>
+                        <p>Освоение территории, на которой сегодня расположен Чкаловский район, началось с запуска в 1704 году Уктусского завода. Жители деревни Верхний Уктус были приписаны к заводу для выполнения обязательных работ. Новое имя селу дала сооруженная по инициативе В.Н. Татищева крепость «Горных заводов Щит».</p>
+
+                        <p>После открытия Екатеринбургского железоделательного завода Уктусский завод утратил первоначальное значение. Позднее образовался мраморный завод с гранильной и шлифовальной фабриками. В 1720 году Татищев открыл заводские школы — словесную и арифметическую. В 1722 году был построен новый казенный железоделательный завод (завод цесаревны Елизаветы). Росла выплавка чугуна, промывка золота, добыча и обработка мрамора.</p>
+
+                        <!-- Фото справа -->
+                        <div class="float-end ms-3 mb-2" style="width: 250px;">
+                            <img src="{% static 'main/images/history-photo2.png' %}" alt="Завод РТИ" class="img-fluid rounded shadow-sm" style="width: 100%;" onerror="this.onerror=null; this.style.display='none'">
+                            <p class="text-muted small text-center mt-1">Завод РТИ, 1940-е гг.</p>
+                        </div>
+                        <p>В последующие периоды на территории района были построены заводы «Уктус», огнеупорный, кирпичный, дефибрерных камней, лифтостроительный (ранее — «Спартак»), механический (позднее — «Свердллесмаш»), мясокомбинат и другие.</p>
+
+                        <p>В годы Великой Отечественной войны на основе эвакуированных заводов резиновой и химической промышленности введены заводы «Уралхиммаш», РТИ, эбонитовых изделий, шинный, «Уралэлектроугли», «Вторчермет» и другие.</p>
+
+                        <p>В послевоенные годы расширялся выпуск товаров народного потребления; были пущены камвольный и жировой комбинаты. Параллельно развивалась социальная сфера: были построены дворцы культуры, учреждения здравоохранения и образования, кинотеатры, спорткомплекс с плавательным бассейном.</p>
+                    </div>
+
+                    <div class="clearfix"></div>
+
+                    <!-- Хронология с ссылками -->
+                    <h3 style="font-weight: 600; color: #1e3a5f; margin-top: 30px; margin-bottom: 20px;">История района в датах</h3>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <a href="{% url 'history_period' '1942-1945' %}" class="history-period-link">
+                                <div class="card period-card">
+                                    <div class="card-body text-center">
+                                        <i class="bi bi-calendar-event fs-1 text-primary"></i>
+                                        <h5 class="mt-2">1942–1945 годы</h5>
+                                        <p class="text-muted small">Период Великой Отечественной войны</p>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <a href="{% url 'history_period' '1946-1950' %}" class="history-period-link">
+                                <div class="card period-card">
+                                    <div class="card-body text-center">
+                                        <i class="bi bi-calendar-event fs-1 text-primary"></i>
+                                        <h5 class="mt-2">1946–1950 годы</h5>
+                                        <p class="text-muted small">Послевоенное восстановление</p>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <a href="{% url 'history_period' '1951-1999' %}" class="history-period-link">
+                                <div class="card period-card">
+                                    <div class="card-body text-center">
+                                        <i class="bi bi-calendar-event fs-1 text-primary"></i>
+                                        <h5 class="mt-2">1951–1999 годы</h5>
+                                        <p class="text-muted small">Развитие и реконструкция</p>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <a href="{% url 'history_period' '2000-2025' %}" class="history-period-link">
+                                <div class="card period-card">
+                                    <div class="card-body text-center">
+                                        <i class="bi bi-calendar-event fs-1 text-primary"></i>
+                                        <h5 class="mt-2">2000–2025 годы</h5>
+                                        <p class="text-muted small">Современный период</p>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .list-group-item-action:hover {
+        background-color: #eef2fa;
+    }
+    .list-group-item-action.active {
+        background-color: #eef2fa !important;
+        border-color: #dee2e6 !important;
+        color: #1e3a5f !important;
+    }
+    .period-card {
+        transition: all 0.2s;
+        border: 1px solid #dee2e6;
+        border-radius: 12px;
+        cursor: pointer;
+    }
+    .period-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        border-color: #1e3a5f;
+    }
+    .history-period-link {
+        text-decoration: none;
+        color: inherit;
+    }
+    .history-text p {
+        line-height: 1.6;
+        margin-bottom: 15px;
+        text-align: justify;
+    }
+    .float-start, .float-end {
+        max-width: 100%;
+        height: auto;
+    }
+    @media (max-width: 768px) {
+        .float-start, .float-end {
+            float: none !important;
+            display: block;
+            margin: 0 auto 15px auto;
+        }
+    }
+</style>
+{% endblock %}

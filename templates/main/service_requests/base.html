@@ -1,0 +1,313 @@
+{% extends 'base.html' %}
+
+{% block title %}{% block service_request_title %}Заявки на услуги{% endblock %} - Администрация{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <div class="row">
+        <!-- Боковая панель навигации -->
+        <div class="col-lg-3 col-xl-2 mb-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header py-3" style="background: #1e3a5f; color: white;">
+                    <h5 class="mb-0"><i class="bi bi-list-check me-2"></i> Заявки на услуги</h5>
+                </div>
+                <div class="card-body p-0">
+                    <nav class="nav flex-column">
+                        <a href="{% url 'service_request_list' %}"
+                           class="nav-link py-3 border-bottom {% if request.path == '/service-requests/' %}active{% endif %}">
+                            <i class="bi bi-card-list me-2"></i> Мои заявки
+                            {% if request.user.service_requests.count > 0 %}
+                            <span class="badge float-end" style="background: #1e3a5f;">{{ request.user.service_requests.count }}</span>
+                            {% endif %}
+                        </a>
+                        <a href="{% url 'services' %}"
+                           class="nav-link py-3 border-bottom">
+                            <i class="bi bi-plus-circle me-2"></i> Новая заявка
+                        </a>
+
+                        {% if request.user.is_staff %}
+                        <div class="p-3 border-bottom" style="background: #f5f7fa;">
+                            <small style="color: #5a6874; font-weight: 600;"><i class="bi bi-shield-check me-1"></i> Администратор</small>
+                        </div>
+                        <a href="{% url 'service_request_admin_dashboard' %}"
+                           class="nav-link py-3 border-bottom {% if 'admin/dashboard' in request.path %}active{% endif %}">
+                            <i class="bi bi-speedometer2 me-2"></i> Панель управления
+                        </a>
+                        <a href="{% url 'admin:index' %}"
+                           class="nav-link py-3 border-bottom">
+                            <i class="bi bi-gear me-2"></i> Админ-панель
+                        </a>
+                        {% endif %}
+
+                        <div class="p-3 border-bottom" style="background: #f5f7fa;">
+                            <small style="color: #5a6874; font-weight: 600;"><i class="bi bi-info-circle me-1"></i> Информация</small>
+                        </div>
+                        <a href="{% url 'documents' %}" class="nav-link py-3 border-bottom">
+                            <i class="bi bi-file-text me-2"></i> Документы
+                        </a>
+                        <a href="{% url 'departments' %}" class="nav-link py-3 border-bottom">
+                            <i class="bi bi-diagram-3 me-2"></i> Подразделения
+                        </a>
+                        <a href="{% url 'map' %}" class="nav-link py-3 border-bottom">
+                            <i class="bi bi-geo-alt me-2"></i> Карта района
+                        </a>
+                    </nav>
+                </div>
+                <div class="card-footer" style="background: #f5f7fa;">
+                    <div class="d-grid">
+                        <a href="{% url 'home' %}" class="btn" style="background: #1e3a5f; color: white;">
+                            <i class="bi bi-house-door me-1"></i> На главную
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Статистика для администраторов -->
+            {% if request.user.is_staff %}
+            <div class="card border-0 shadow-sm mt-4">
+                <div class="card-header py-2" style="background: #e6a017; color: #1e2a3a;">
+                    <h6 class="mb-0"><i class="bi bi-graph-up me-1"></i> Статистика</h6>
+                </div>
+                <div class="card-body p-3 text-center">
+                    <i class="bi bi-clipboard-data text-primary fs-1 mb-2"></i>
+                    <p class="mb-2 small" style="color: #5a6874;">Панель управления доступна</p>
+                    <a href="{% url 'service_request_admin_dashboard' %}" class="btn btn-sm" style="background: #e6a017; color: #1e2a3a;">
+                        <i class="bi bi-speedometer2 me-1"></i> Перейти
+                    </a>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Основное содержимое -->
+        <div class="col-lg-9 col-xl-10">
+            <!-- Хлебные крошки -->
+            <nav aria-label="breadcrumb" class="mb-4">
+                <ol class="breadcrumb p-3 rounded" style="background: #f5f7fa;">
+                    <li class="breadcrumb-item">
+                        <a href="{% url 'home' %}" style="text-decoration: none; color: #1e3a5f;">
+                            <i class="bi bi-house-door me-1"></i> Главная
+                        </a>
+                    </li>
+                    <li class="breadcrumb-item">
+                        <a href="{% url 'services' %}" style="text-decoration: none; color: #1e3a5f;">
+                            <i class="bi bi-list-check me-1"></i> Услуги
+                        </a>
+                    </li>
+                    {% block breadcrumb %}{% endblock %}
+                </ol>
+            </nav>
+
+            <!-- Заголовок и кнопки действий -->
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h2 class="mb-1" style="font-weight: 600; color: #1e2a3a;">
+                        <i class="bi bi-list-check text-primary me-2"></i>
+                        {% block service_request_heading %}
+                        Заявки на услуги
+                        {% endblock %}
+                    </h2>
+                    <p style="color: #5a6874; margin-bottom: 0;">
+                        {% block service_request_subtitle %}
+                        Система подачи заявок на услуги администрации
+                        {% endblock %}
+                    </p>
+                </div>
+                <div>
+                    {% block service_request_actions %}
+                        <a href="{% url 'services' %}" class="btn" style="background: #1e3a5f; color: white;">
+                            <i class="bi bi-plus-circle me-1"></i> Новая заявка
+                        </a>
+                    {% endblock %}
+                </div>
+            </div>
+
+            <!-- Уведомления -->
+            {% if messages %}
+            <div class="mb-4">
+                {% for message in messages %}
+                <div class="alert alert-dismissible fade show shadow-sm" role="alert" style="border-left: 4px solid; {% if message.tags == 'success' %}background: #e6f4ea; border-left-color: #2e6b32; color: #1e5a2a;{% elif message.tags == 'error' %}background: #fde7e9; border-left-color: #c62828; color: #a51c1c;{% elif message.tags == 'warning' %}background: #fff4e5; border-left-color: #e6a017; color: #66500c;{% else %}background: #eef2fa; border-left-color: #1e3a5f; color: #1e3a5f;{% endif %}">
+                    {% if message.tags == 'success' %}
+                        <i class="bi bi-check-circle-fill me-2"></i>
+                    {% elif message.tags == 'error' %}
+                        <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                    {% elif message.tags == 'warning' %}
+                        <i class="bi bi-exclamation-circle-fill me-2"></i>
+                    {% else %}
+                        <i class="bi bi-info-circle-fill me-2"></i>
+                    {% endif %}
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <!-- Основное содержимое страницы -->
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4">
+                    {% block service_request_content %}
+                    <!-- Содержимое будет подставлено из дочерних шаблонов -->
+                    {% endblock %}
+                </div>
+            </div>
+
+            <!-- Подвал с информацией -->
+            <div class="row mt-4">
+                <div class="col-md-4 mb-3">
+                    <div class="card border-0 shadow-sm h-100" style="background: #f5f7fa;">
+                        <div class="card-body text-center">
+                            <i class="bi bi-clock-history text-primary fs-1 mb-3"></i>
+                            <h6 style="font-weight: 600; margin-top: 8px;">Сроки обработки</h6>
+                            <p class="small" style="color: #5a6874; margin-bottom: 0;">Обычно заявки обрабатываются в течение 3 рабочих дней</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="card border-0 shadow-sm h-100" style="background: #f5f7fa;">
+                        <div class="card-body text-center">
+                            <i class="bi bi-telephone text-success fs-1 mb-3"></i>
+                            <h6 style="font-weight: 600; margin-top: 8px;">Техническая поддержка</h6>
+                            <p class="small" style="color: #5a6874; margin-bottom: 0;">8 (800) 123-45-67<br>support@admin.ru</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="card border-0 shadow-sm h-100" style="background: #f5f7fa;">
+                        <div class="card-body text-center">
+                            <i class="bi bi-shield-check text-warning fs-1 mb-3"></i>
+                            <h6 style="font-weight: 600; margin-top: 8px;">Конфиденциальность</h6>
+                            <p class="small" style="color: #5a6874; margin-bottom: 0;">Ваши данные защищены и используются только для обработки заявок</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Строгие стили для этого шаблона -->
+<style>
+    .sticky-top {
+        z-index: 1000;
+    }
+
+    .nav-link {
+        color: #1e2a3a;
+        text-decoration: none;
+        transition: none;
+    }
+
+    .nav-link:hover {
+        background-color: #eef2f7;
+        color: #1e3a5f;
+    }
+
+    .nav-link.active {
+        background-color: #eef2fa;
+        color: #1e3a5f;
+        border-left: 4px solid #1e3a5f;
+        font-weight: 600;
+    }
+
+    .breadcrumb {
+        background-color: #f5f7fa;
+        margin-bottom: 0;
+    }
+
+    .breadcrumb-item a {
+        color: #1e3a5f;
+        text-decoration: none;
+    }
+
+    .breadcrumb-item a:hover {
+        text-decoration: underline;
+    }
+
+    .breadcrumb-item.active {
+        color: #5a6874;
+    }
+
+    .card {
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid #dee2e6;
+    }
+
+    .card-header {
+        border-radius: 0;
+    }
+
+    .badge {
+        font-size: 0.75rem;
+        padding: 0.35rem 0.65rem;
+        border-radius: 6px;
+    }
+
+    .alert {
+        border: none;
+        border-radius: 10px;
+    }
+
+    .btn {
+        border: none;
+        padding: 8px 20px;
+        border-radius: 8px;
+        font-weight: 500;
+        text-decoration: none;
+        display: inline-block;
+        transition: none;
+    }
+
+    .btn-sm {
+        padding: 6px 16px;
+        font-size: 0.85rem;
+    }
+
+    .btn:hover {
+        opacity: 0.9;
+    }
+
+    /* Адаптивность */
+    @media (max-width: 768px) {
+        .col-lg-3 {
+            margin-bottom: 2rem;
+        }
+
+        .sticky-top {
+            position: static !important;
+        }
+
+        .d-flex.justify-content-between {
+            flex-direction: column;
+            text-align: center;
+            gap: 1rem;
+        }
+    }
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Подсветка активной ссылки в навигации
+        const currentPath = window.location.pathname;
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        navLinks.forEach(link => {
+            if (link.getAttribute('href') === currentPath) {
+                link.classList.add('active');
+            }
+        });
+
+        // Автоматическое скрытие уведомлений через 5 секунд
+        setTimeout(function() {
+            const alerts = document.querySelectorAll('.alert');
+            alerts.forEach(alert => {
+                const closeBtn = alert.querySelector('.btn-close');
+                if (closeBtn) {
+                    closeBtn.click();
+                }
+            });
+        }, 5000);
+    });
+</script>
+{% endblock %}

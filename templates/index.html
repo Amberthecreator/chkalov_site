@@ -1,0 +1,262 @@
+{% extends 'base.html' %}
+
+{% block title %}Главная страница - Администрация Чкаловского района{% endblock %}
+
+{% block content %}
+<style>
+  /* Строгий современный стиль поверх Bootstrap */
+
+  :root {
+    --primary: #1e466e;
+    --primary-dark: #0f2f4f;
+    --gray-light: #f5f7fa;
+    --gray-border: #dee2e6;
+    --text-dark: #1a2632;
+    --text-muted: #5a6874;
+  }
+
+  body {
+    font-family: 'Segoe UI', 'Roboto', system-ui, -apple-system, sans-serif;
+    color: var(--text-dark);
+    line-height: 1.5;
+  }
+
+  .hero-section {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    padding: 70px 0;
+    margin-bottom: 50px;
+    border-radius: 0 0 20px 20px;
+  }
+
+  .hero-section h1 {
+    font-size: 2.8rem;
+    font-weight: 600;
+    margin-bottom: 16px;
+    letter-spacing: -0.3px;
+  }
+
+  .hero-section .lead {
+    font-size: 1.2rem;
+    opacity: 0.92;
+    font-weight: 400;
+  }
+
+  .btn {
+    padding: 10px 24px;
+    font-weight: 500;
+    border-radius: 8px;
+    transition: none;
+  }
+
+  .btn-lg {
+    padding: 12px 28px;
+    font-size: 1rem;
+  }
+
+  .btn-light {
+    background: white;
+    color: var(--primary);
+    border: 1px solid white;
+  }
+
+  .btn-light:hover {
+    background: #f0f4f9;
+    color: var(--primary-dark);
+  }
+
+  .btn-outline-light {
+    background: transparent;
+    color: white;
+    border: 1px solid white;
+  }
+
+  .btn-outline-light:hover {
+    background: rgba(255,255,255,0.12);
+  }
+
+  .btn-primary {
+    background: var(--primary);
+    border-color: var(--primary);
+  }
+
+  .btn-primary:hover {
+    background: var(--primary-dark);
+  }
+
+  .card {
+    border: 1px solid var(--gray-border);
+    border-radius: 12px;
+    transition: box-shadow 0.2s ease;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+
+  .card:hover {
+    box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+    border-color: #cbd5e1;
+  }
+
+  .card-title {
+    font-weight: 600;
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+    color: var(--text-dark);
+  }
+
+  .card-text {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+
+  h2 {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 28px;
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  .bg-light {
+    background-color: var(--gray-light) !important;
+    border-radius: 16px;
+    border: 1px solid var(--gray-border);
+  }
+
+  @media (max-width: 768px) {
+    .hero-section {
+      padding: 45px 0;
+    }
+    .hero-section h1 {
+      font-size: 2rem;
+    }
+    .btn-lg {
+      padding: 8px 20px;
+      font-size: 0.9rem;
+    }
+    h2 {
+      font-size: 1.5rem;
+    }
+    .text-end {
+      text-align: left !important;
+      margin-top: 15px;
+    }
+  }
+</style>
+
+<section class="hero-section text-center">
+    <div class="container">
+        <h1 class="fw-bold">Добро пожаловать!</h1>
+        <p class="lead">Официальный сайт Администрации Чкаловского района города Екатеринбурга</p>
+        <a href="/appeals/create/" class="btn btn-light btn-lg me-2">Подать обращение</a>
+        <a href="/services/" class="btn btn-outline-light btn-lg">Услуги онлайн</a>
+    </div>
+</section>
+
+<section class="mb-5">
+    <div class="container">
+        <h2 class="text-center">Быстрый доступ</h2>
+        <div class="row g-4">
+            <div class="col-md-3">
+                <a href="/news/" class="text-decoration-none">
+                    <div class="card text-center h-100">
+                        <div class="card-body">
+                            <i class="bi bi-newspaper" style="font-size: 2rem; color: var(--primary);"></i>
+                            <h5 class="card-title mt-2">Новости</h5>
+                            <p class="card-text">Актуальные события района</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-3">
+                <a href="/services/" class="text-decoration-none">
+                    <div class="card text-center h-100">
+                        <div class="card-body">
+                            <i class="bi bi-list-check" style="font-size: 2rem; color: var(--primary);"></i>
+                            <h5 class="card-title mt-2">Услуги</h5>
+                            <p class="card-text">Электронные услуги администрации</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-3">
+                <a href="/documents/" class="text-decoration-none">
+                    <div class="card text-center h-100">
+                        <div class="card-body">
+                            <i class="bi bi-files" style="font-size: 2rem; color: var(--primary);"></i>
+                            <h5 class="card-title mt-2">Документы</h5>
+                            <p class="card-text">Нормативные акты и формы</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-3">
+                <a href="/departments/" class="text-decoration-none">
+                    <div class="card text-center h-100">
+                        <div class="card-body">
+                            <i class="bi bi-diagram-3" style="font-size: 2rem; color: var(--primary);"></i>
+                            <h5 class="card-title mt-2">Структура</h5>
+                            <p class="card-text">Подразделения администрации</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="mb-5">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>Последние новости</h2>
+            <a href="/news/" class="btn btn-outline-primary">Все новости</a>
+        </div>
+        <div class="row">
+            {% for news_item in news %}
+            <div class="col-md-4 mb-4">
+                <div class="card news-card h-100">
+                    {% if news_item.image %}
+                    <img src="{{ news_item.image.url }}" class="card-img-top" alt="{{ news_item.title }}" style="height: 200px; object-fit: cover;">
+                    {% endif %}
+                    <div class="card-body">
+                        <h5 class="card-title">{{ news_item.title }}</h5>
+                        <p class="card-text text-muted small">
+                            <i class="bi bi-calendar3"></i> {{ news_item.pub_date|date:"d.m.Y" }}
+                            {% if news_item.category %}
+                            <i class="bi bi-tag"></i> {{ news_item.category.name }}
+                            {% endif %}
+                        </p>
+                        <p class="card-text">{{ news_item.content|truncatewords:20 }}</p>
+                        <a href="/news/{{ news_item.id }}/" class="btn btn-sm btn-primary">Подробнее</a>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12">
+                <div class="alert alert-info text-center">Новостей пока нет. Скоро появятся.</div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="mb-5">
+    <div class="container">
+        <div class="card bg-light">
+            <div class="card-body">
+                <div class="row align-items-center">
+                    <div class="col-md-8">
+                        <h4>Нужна помощь или консультация?</h4>
+                        <p class="mb-0">Обращайтесь в администрацию удобным для вас способом</p>
+                    </div>
+                    <div class="col-md-4 text-end">
+                        <a href="/contact/" class="btn btn-primary btn-lg me-2">Контакты</a>
+                        <a href="/appeals/create/" class="btn btn-outline-primary btn-lg">Обращение</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

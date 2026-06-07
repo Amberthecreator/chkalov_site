@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ news.title }}{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="card" style="border: 1px solid #dee2e6; border-radius: 12px;">
+        {% if news.image %}
+        <img src="{{ news.image.url }}" class="card-img-top" alt="{{ news.title }}" style="width: 100%; border-radius: 12px 12px 0 0; max-height: 400px; object-fit: cover;">
+        {% endif %}
+        <div class="card-body" style="padding: 28px;">
+            <div class="d-flex justify-content-between align-items-start">
+                <h1 style="font-weight: 600; color: #1e2a3a; margin-bottom: 16px; flex: 1;">{{ news.title }}</h1>
+                {% if user.is_authenticated %}
+                    {% if is_favorite %}
+                    <a href="{% url 'remove_from_favorites' news.id %}" class="btn btn-outline-danger" title="Удалить из избранного">
+                        <i class="bi bi-star-fill"></i> В избранном
+                    </a>
+                    {% else %}
+                    <a href="{% url 'add_to_favorites' news.id %}" class="btn btn-outline-secondary" title="Добавить в избранное">
+                        <i class="bi bi-star"></i> В избранное
+                    </a>
+                    {% endif %}
+                {% endif %}
+            </div>
+            <div class="text-muted mb-3" style="color: #5a6874; margin-bottom: 24px; font-size: 0.9rem;">
+                <i class="bi bi-calendar3 me-1"></i> {{ news.pub_date|date:"d.m.Y H:i" }}
+                {% if news.category %}
+                <i class="bi bi-tag ms-3 me-1"></i> {{ news.category.name }}
+                {% endif %}
+            </div>
+            <div style="color: #1e2a3a; line-height: 1.6; font-size: 1rem;">
+                {{ news.content|linebreaks }}
+            </div>
+        </div>
+        <div class="card-footer" style="background: #f5f7fa; border-top: 1px solid #dee2e6; padding: 16px 20px; border-radius: 0 0 12px 12px;">
+            <a href="{% url 'news_list' %}" class="btn btn-primary" style="background: #1e3a5f; color: white; padding: 8px 20px; border-radius: 8px; text-decoration: none;">
+                <i class="bi bi-arrow-left me-1"></i> К списку новостей
+            </a>
+        </div>
+    </div>
+
+    <!-- ====== КОММЕНТАРИИ ====== -->
+    <div class="mt-5">
+        <h5 class="fw-bold mb-3">
+            <i class="bi bi-chat-dots me-2"></i> Комментарии ({{ comments|length }})
+        </h5>
+
+        <!-- Форма добавления комментария -->
+        {% if user.is_authenticated %}
+        <div class="card mb-4">
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    {{ form.as_p }}
+                    <button type="submit" class="btn btn-primary">Отправить комментарий</button>
+                </form>
+            </div>
+        </div>
+        {% else %}
+        <div class="alert alert-info">
+            <i class="bi bi-info-circle me-2"></i>
+            <a href="{% url 'login' %}">Войдите</a> или <a href="{% url 'register' %}">зарегистрируйтесь</a>, чтобы оставить комментарий.
+        </div>
+        {% endif %}
+
+        <!-- Список комментариев -->
+        {% if comments %}
+            {% for comment in comments %}
+            <div class="card mb-3">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <strong class="text-primary">
+                            <i class="bi bi-person-circle me-1"></i> {{ comment.user.username }}
+                        </strong>
+                        <small class="text-muted">{{ comment.created_at|date:"d.m.Y H:i" }}</small>
+                    </div>
+                    <p class="mt-2 mb-0">{{ comment.text|linebreaks }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+        <p class="text-muted">Пока нет комментариев. Будьте первым!</p>
+        {% endif %}
+    </div>
+</div>
+
+<style>
+    .card { transition: none; }
+    .btn { transition: none; cursor: pointer; }
+    .btn:hover { opacity: 0.9; }
+    img { max-width: 100%; height: auto; }
+</style>
+{% endblock %}

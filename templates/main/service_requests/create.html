@@ -1,0 +1,333 @@
+{% extends 'main/service_requests/base.html' %}
+{% load crispy_forms_tags %}
+
+{% block service_request_content %}
+<div class="row justify-content-center">
+    <div class="col-lg-10">
+        <!-- Информационная карточка о категории услуги -->
+        <div class="card mb-4" style="border: 1px solid #1e3a5f; border-radius: 12px;">
+            <div class="card-header" style="background: #1e3a5f; color: white; border-radius: 12px 12px 0 0; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <h4 class="mb-0" style="font-weight: 600;"><i class="bi bi-plus-circle me-2"></i> {{ title }}</h4>
+                    {% if service_category_display %}
+                        <small style="opacity: 0.9;">Категория: {{ service_category_display }}</small>
+                    {% endif %}
+                </div>
+                <div style="background: white; color: #1e3a5f; padding: 4px 12px; border-radius: 20px; font-weight: 500;">
+                    Шаг 1 из 1
+                </div>
+            </div>
+            <div class="card-body" style="padding: 24px;">
+                <div class="alert alert-info" style="background: #eef2fa; border-left: 4px solid #1e3a5f; border-radius: 8px; padding: 16px; margin-bottom: 24px;">
+                    <h5 style="font-weight: 600; margin-bottom: 12px;"><i class="bi bi-info-circle me-2"></i> Важная информация</h5>
+                    <ul style="margin-bottom: 0; padding-left: 20px; color: #1e2a3a;">
+                        <li style="margin-bottom: 4px;">Все поля, отмеченные звёздочкой (*), обязательны для заполнения</li>
+                        <li style="margin-bottom: 4px;">После отправки заявки с вами свяжутся в течение 3 рабочих дней</li>
+                        <li>Статус заявки можно отслеживать в <a href="{% url 'service_request_list' %}" style="color: #1e3a5f;">личном кабинете</a></li>
+                    </ul>
+                </div>
+
+                {% if service_category == 'certificates' %}
+                <div class="alert alert-warning" style="background: #fff4e5; border-left: 4px solid #e6a017; border-radius: 8px; padding: 16px; margin-bottom: 24px;">
+                    <h6 style="font-weight: 600; margin-bottom: 12px;"><i class="bi bi-exclamation-triangle me-2"></i> Для получения справок потребуются:</h6>
+                    <ul style="margin-bottom: 0; padding-left: 20px;">
+                        <li>Паспорт заявителя</li>
+                        <li>Документы, подтверждающие родство (для справки о составе семьи)</li>
+                        <li>Документы на жилье</li>
+                    </ul>
+                </div>
+                {% endif %}
+
+                {% if service_category == 'social' %}
+                <div class="alert alert-warning" style="background: #fff4e5; border-left: 4px solid #e6a017; border-radius: 8px; padding: 16px; margin-bottom: 24px;">
+                    <h6 style="font-weight: 600; margin-bottom: 12px;"><i class="bi bi-exclamation-triangle me-2"></i> Для социальной поддержки потребуются:</h6>
+                    <ul style="margin-bottom: 0; padding-left: 20px;">
+                        <li>Паспорт заявителя и членов семьи</li>
+                        <li>Справки о доходах за последние 3 месяца</li>
+                        <li>Документы, подтверждающие статус (удостоверение ветерана, свидетельства о рождении детей и т.д.)</li>
+                    </ul>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Форма заявки -->
+        <div class="card" style="border: 1px solid #dee2e6; border-radius: 12px;">
+            <div class="card-header" style="background: #f5f7fa; padding: 12px 20px; border-bottom: 1px solid #dee2e6;">
+                <h5 class="mb-0" style="font-weight: 600;"><i class="bi bi-card-checklist text-primary me-2"></i> Заполните форму заявки</h5>
+            </div>
+            <div class="card-body" style="padding: 24px;">
+                <form method="post" enctype="multipart/form-data" novalidate>
+                    {% csrf_token %}
+
+                    <!-- Основная информация -->
+                    <div class="section" style="background: #f5f7fa; padding: 20px; border-left: 4px solid #1e3a5f; border-radius: 8px; margin-bottom: 24px;">
+                        <h5 style="font-weight: 600; margin-bottom: 16px; padding-bottom: 8px; border-bottom: 1px solid #dee2e6;">
+                            <i class="bi bi-person-badge me-2"></i> Личные данные
+                        </h5>
+                        <div class="row">
+                            <div class="col-md-6">
+                                {{ form.full_name|as_crispy_field }}
+                            </div>
+                            <div class="col-md-6">
+                                {{ form.phone|as_crispy_field }}
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                {{ form.email|as_crispy_field }}
+                            </div>
+                            <div class="col-md-6">
+                                {{ form.address|as_crispy_field }}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Информация об услуге -->
+                    <div class="section" style="background: #f5f7fa; padding: 20px; border-left: 4px solid #1e3a5f; border-radius: 8px; margin-bottom: 24px;">
+                        <h5 style="font-weight: 600; margin-bottom: 16px; padding-bottom: 8px; border-bottom: 1px solid #dee2e6;">
+                            <i class="bi bi-gear me-2"></i> Информация об услуге
+                        </h5>
+
+                        {% if form.service_category %}
+                        <div class="mb-3">
+                            {{ form.service_category|as_crispy_field }}
+                        </div>
+                        {% endif %}
+
+                        {% if form.service_subtype %}
+                        <div class="mb-3">
+                            {{ form.service_subtype|as_crispy_field }}
+                        </div>
+                        {% endif %}
+
+                        {% if form.certificate_purpose %}
+                        <div class="mb-3">
+                            {{ form.certificate_purpose|as_crispy_field }}
+                        </div>
+                        {% endif %}
+
+                        {% if form.housing_square %}
+                        <div class="row">
+                            <div class="col-md-6">
+                                {{ form.housing_square|as_crispy_field }}
+                            </div>
+                            <div class="col-md-6">
+                                {{ form.family_members|as_crispy_field }}
+                            </div>
+                        </div>
+                        {% endif %}
+
+                        {% if form.land_area %}
+                        <div class="row">
+                            <div class="col-md-6">
+                                {{ form.land_area|as_crispy_field }}
+                            </div>
+                            <div class="col-md-6">
+                                {{ form.cadastral_number|as_crispy_field }}
+                            </div>
+                        </div>
+                        {% endif %}
+
+                        {% if form.monthly_income %}
+                        <div class="row">
+                            <div class="col-md-6">
+                                {{ form.monthly_income|as_crispy_field }}
+                            </div>
+                            <div class="col-md-6">
+                                {{ form.special_category|as_crispy_field }}
+                            </div>
+                        </div>
+                        {% endif %}
+
+                        <div class="mb-3">
+                            {{ form.description|as_crispy_field }}
+                        </div>
+                    </div>
+
+                    <!-- Документы -->
+                    <div class="section" style="background: #f5f7fa; padding: 20px; border-left: 4px solid #1e3a5f; border-radius: 8px; margin-bottom: 24px;">
+                        <h5 style="font-weight: 600; margin-bottom: 16px; padding-bottom: 8px; border-bottom: 1px solid #dee2e6;">
+                            <i class="bi bi-paperclip me-2"></i> Прикрепление документов
+                        </h5>
+                        <div class="alert alert-light" style="background: #eef2fa; padding: 12px; border-radius: 8px; margin-bottom: 16px;">
+                            <i class="bi bi-info-circle me-1"></i>
+                            <small style="color: #1e2a3a;">
+                                Вы можете прикрепить сканы документов (jpg, png, pdf).
+                                Максимальный размер файла - 5 MB. Рекомендуем прикрепить все необходимые документы для ускорения обработки заявки.
+                            </small>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-4">
+                                {{ form.document1|as_crispy_field }}
+                            </div>
+                            <div class="col-md-4">
+                                {{ form.document2|as_crispy_field }}
+                            </div>
+                            <div class="col-md-4">
+                                {{ form.document3|as_crispy_field }}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Кнопки отправки -->
+                    <div class="d-flex justify-content-between align-items-center mt-4 pt-3" style="border-top: 1px solid #dee2e6;">
+                        <div>
+                            <a href="{% url 'services' %}" class="btn btn-outline-secondary" style="background: transparent; color: #1e3a5f; border: 1px solid #1e3a5f; padding: 10px 20px; border-radius: 8px; text-decoration: none;">
+                                <i class="bi bi-arrow-left me-1"></i> Вернуться к услугам
+                            </a>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <button type="reset" class="btn btn-outline-danger" style="background: transparent; color: #a51c1c; border: 1px solid #a51c1c; padding: 10px 20px; border-radius: 8px;">
+                                <i class="bi bi-eraser me-1"></i> Очистить форму
+                            </button>
+                            <button type="submit" class="btn btn-primary" style="background: #1e3a5f; color: white; padding: 10px 28px; border-radius: 8px; border: none; font-weight: 500;">
+                                <i class="bi bi-send-check me-1"></i> Отправить заявку
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Футер с информацией -->
+            <div class="card-footer" style="background: #f5f7fa; padding: 16px 20px; border-top: 1px solid #dee2e6;">
+                <div class="row">
+                    <div class="col-md-4 text-center mb-2 mb-md-0">
+                        <i class="bi bi-shield-check text-success fs-4"></i>
+                        <div style="font-weight: 500;">Конфиденциально</div>
+                    </div>
+                    <div class="col-md-4 text-center mb-2 mb-md-0">
+                        <i class="bi bi-clock-history text-warning fs-4"></i>
+                        <div style="font-weight: 500;">Рассмотрение: 3 рабочих дня</div>
+                    </div>
+                    <div class="col-md-4 text-center">
+                        <i class="bi bi-telephone text-primary fs-4"></i>
+                        <div style="font-weight: 500;">Контакты: 8 (800) 123-45-67</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .card {
+        transition: none;
+    }
+
+    .btn {
+        transition: none;
+        cursor: pointer;
+    }
+
+    .btn:hover {
+        opacity: 0.9;
+    }
+
+    .form-control:focus, .form-select:focus {
+        outline: none;
+        border-color: #1e3a5f;
+        box-shadow: 0 0 0 2px rgba(30, 58, 95, 0.1);
+    }
+
+    .form-group {
+        margin-bottom: 16px;
+    }
+
+    label {
+        font-weight: 500;
+        margin-bottom: 4px;
+        display: block;
+    }
+
+    input, select, textarea {
+        width: 100%;
+        padding: 8px 12px;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        font-size: 0.95rem;
+    }
+
+    .requiredField label::after {
+        content: " *";
+        color: #a51c1c;
+    }
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Подсветка обязательных полей
+        const requiredFields = document.querySelectorAll('.requiredField');
+        requiredFields.forEach(field => {
+            const input = field.querySelector('input, select, textarea');
+            if (input) {
+                input.style.borderColor = '#1e3a5f';
+            }
+        });
+
+        // Информация о загрузке файлов
+        const fileInputs = document.querySelectorAll('input[type="file"]');
+        fileInputs.forEach(input => {
+            input.addEventListener('change', function() {
+                if (this.files.length > 0) {
+                    const fileName = this.files[0].name;
+                    const fileSize = (this.files[0].size / 1024 / 1024).toFixed(2);
+
+                    const existingFeedback = this.parentElement.querySelector('.file-feedback');
+                    if (existingFeedback) {
+                        existingFeedback.remove();
+                    }
+
+                    const feedback = document.createElement('div');
+                    feedback.className = 'file-feedback';
+                    feedback.style.color = '#2e6b32';
+                    feedback.style.fontSize = '0.8rem';
+                    feedback.style.marginTop = '4px';
+                    feedback.innerHTML = '<i class="bi bi-check-circle me-1"></i> Файл "' + fileName + '" загружен (' + fileSize + ' MB)';
+                    this.parentElement.appendChild(feedback);
+                }
+            });
+        });
+
+        // Валидация перед отправкой
+        const form = document.querySelector('form');
+        form.addEventListener('submit', function(event) {
+            let isValid = true;
+            const requiredInputs = form.querySelectorAll('input[required], select[required], textarea[required]');
+
+            requiredInputs.forEach(input => {
+                if (!input.value.trim()) {
+                    isValid = false;
+                    input.style.borderColor = '#a51c1c';
+
+                    const existingError = input.parentElement.querySelector('.error-feedback');
+                    if (!existingError) {
+                        const errorDiv = document.createElement('div');
+                        errorDiv.className = 'error-feedback';
+                        errorDiv.style.color = '#a51c1c';
+                        errorDiv.style.fontSize = '0.8rem';
+                        errorDiv.style.marginTop = '4px';
+                        errorDiv.innerHTML = '<i class="bi bi-exclamation-circle me-1"></i> Это поле обязательно для заполнения';
+                        input.parentElement.appendChild(errorDiv);
+                    }
+                } else {
+                    input.style.borderColor = '#cbd5e1';
+                    const errorDiv = input.parentElement.querySelector('.error-feedback');
+                    if (errorDiv) {
+                        errorDiv.remove();
+                    }
+                }
+            });
+
+            if (!isValid) {
+                event.preventDefault();
+                const firstError = form.querySelector('input[style*="border-color: rgb(165, 28, 28)"], textarea[style*="border-color: rgb(165, 28, 28)"]');
+                if (firstError) {
+                    firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            }
+        });
+    });
+</script>
+{% endblock %}
